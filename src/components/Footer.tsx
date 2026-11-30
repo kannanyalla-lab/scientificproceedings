@@ -59,9 +59,7 @@ export default async function Footer() {
             <h4>Other publications</h4>
             <ul>
               <li>
-                {cfg.expressionsUrl ? (
-                  <a href={cfg.expressionsUrl} target="_blank" rel="noopener">KIMSHEALTH Expressions</a>
-                ) : <span>KIMSHEALTH Expressions</span>}
+                <a href={cfg.expressionsUrl || DEFAULT_CONFIG.expressionsUrl} target="_blank" rel="noopener">KIMSHEALTH Expressions</a>
               </li>
             </ul>
             <h4 className="footer-contact"><Link href="/contact">Contact us</Link></h4>
