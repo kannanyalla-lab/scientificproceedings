@@ -22,10 +22,13 @@ ask()  { local v; read -r -p "$1" v </dev/tty; printf '%s' "$v"; }
 [ "$(id -u)" -eq 0 ] || die "Please run this as root (type: sudo -i  then run the command again)."
 command -v apt-get >/dev/null || die "This script expects Ubuntu or Debian."
 
-say "Installing the basics (git, curl, firewall)..."
 export DEBIAN_FRONTEND=noninteractive
-apt-get update -qq
-apt-get install -y -qq git curl ca-certificates openssl ufw >/dev/null
+# Only the first run needs to install these; later updates skip the slow apt-get step.
+if ! command -v git >/dev/null || ! command -v curl >/dev/null || ! command -v openssl >/dev/null || ! command -v ufw >/dev/null; then
+  say "Installing the basics (git, curl, firewall)..."
+  apt-get update -qq
+  apt-get install -y -qq git curl ca-certificates openssl ufw >/dev/null
+fi
 
 if ! command -v docker >/dev/null || ! docker compose version >/dev/null 2>&1; then
   say "Installing Docker (takes a minute or two)..."
@@ -100,7 +103,20 @@ if ufw status 2>/dev/null | grep -q "Status: active"; then
   ufw allow OpenSSH >/dev/null; ufw allow 80/tcp >/dev/null; ufw allow 443 >/dev/null
 fi
 
-say "Building and starting the site (the first time takes about 5 minutes)..."
+say "Building and starting the site (the first time takes about 5 minutes, updates are quicker)..."
+# The Dockerfile keeps the npm and Next.js build caches between updates, which needs
+# Docker's "buildx" builder. Add it if it's missing; if it can't be added, build
+# from a copy of the Dockerfile without the caches (slower, but it still works).
+if ! docker buildx version >/dev/null 2>&1; then
+  { apt-get update -qq && apt-get install -y -qq docker-buildx >/dev/null 2>&1; } || apt-get install -y -qq docker-buildx-plugin >/dev/null 2>&1 || true
+fi
+if docker buildx version >/dev/null 2>&1; then
+  export DOCKER_BUILDKIT=1
+  unset KSP_DOCKERFILE
+else
+  sed -E 's/^RUN --mount=[^ ]+ /RUN /' "$DIR/Dockerfile" > "$DIR/deploy/Dockerfile.nocache"
+  export KSP_DOCKERFILE=deploy/Dockerfile.nocache
+fi
 docker compose up -d --build --remove-orphans
 docker image prune -f >/dev/null 2>&1 || true
 
