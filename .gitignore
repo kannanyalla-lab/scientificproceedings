@@ -43,3 +43,6 @@ next-env.d.ts
 !.env.example
 /uploads
 /.data
+
+# made by deploy/install.sh when the server has no buildx
+/deploy/Dockerfile.nocache

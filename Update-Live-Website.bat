@@ -56,7 +56,7 @@ echo  Linked. From now on no password is needed.
 
 :update
 echo.
-echo  Updating the live website. This takes about 5 minutes - please keep this window open...
+echo  Updating the live website. This takes a few minutes - please keep this window open...
 echo.
 ssh -t %SSHOPT% %SERVER% "cd /opt/ksp && git fetch -q origin %BRANCH% && git checkout -q -B %BRANCH% FETCH_HEAD && KSP_BRANCH=%BRANCH% bash deploy/install.sh"
 if errorlevel 1 goto :fail

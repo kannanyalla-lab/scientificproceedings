@@ -7,8 +7,10 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 # Full install: the site runs through tsx (scripts/run.ts) and the edition
 # importer starts scripts/import-worker.ts as a separate Node process.
+# The npm download cache is kept between builds, so a change to the package
+# list only downloads what is new.
 COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
+RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund --prefer-offline
 
 COPY . .
 
@@ -18,7 +20,9 @@ ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 
 # run.ts creates .env from .env.example when it is missing; on the server all
 # settings come from the container's environment instead, so keep it empty.
-RUN touch .env && npm run build
+# Next.js keeps its build cache in .next/cache. Keeping that folder between
+# builds means an update only rebuilds the pages that changed.
+RUN --mount=type=cache,target=/app/.next/cache touch .env && npm run build
 
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
 EXPOSE 3000

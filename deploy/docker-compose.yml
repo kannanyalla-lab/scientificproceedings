@@ -25,6 +25,8 @@ services:
   web:
     build:
       context: ..
+      # install.sh switches to a copy without build caches if this server can't use them.
+      dockerfile: ${KSP_DOCKERFILE:-Dockerfile}
       args:
         NEXT_PUBLIC_SITE_URL: https://${SITE_DOMAIN}
     image: ksp-web
