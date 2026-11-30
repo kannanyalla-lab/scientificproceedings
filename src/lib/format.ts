@@ -110,3 +110,24 @@ export function byline(text: string | null | undefined) {
     .trim()
     .replace(/[^.]$/, (c) => c + ".");
 }
+
+const HL_STOP = new Set(["with", "from", "into", "following", "presenting", "and", "the", "for", "of", "in", "a", "an", "an:", "as", "on", "to", "its"]);
+const hlWords = (s: string) => s.toLowerCase().replace(/<[^>]+>/g, " ").split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !HL_STOP.has(w));
+
+/**
+ * Finds the article an issue highlight refers to. Highlights are shortened titles
+ * ("Postpartum RCVS presenting as stroke without headache"), so this picks the
+ * article sharing the most words with it, if at least half the words match.
+ */
+export function matchHighlight<T extends { title: string }>(highlight: string, list: T[]): T | undefined {
+  const words = hlWords(highlight);
+  if (!words.length) return undefined;
+  let best: T | undefined;
+  let bestScore = 0;
+  for (const a of list) {
+    const t = new Set(hlWords(a.title));
+    const score = words.filter((w) => t.has(w)).length / words.length;
+    if (score > bestScore) { best = a; bestScore = score; }
+  }
+  return bestScore >= 0.5 ? best : undefined;
+}

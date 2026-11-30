@@ -3,7 +3,7 @@ import { TypeBadge } from "@/components/ArticleCard";
 import {
   getCurrentIssue, getIssueArticles, getScramble, getSpotters, issuesById, listPharmaUpdates, mostRead,
 } from "@/lib/queries";
-import { anchorId, articlePdfHref, excerpt, groupByType, issueLabel, journalRef, pagesOf, typePlural } from "@/lib/format";
+import { anchorId, articlePdfHref, excerpt, groupByType, issueLabel, journalRef, matchHighlight, pagesOf, typePlural } from "@/lib/format";
 import { JOURNAL_ABBR } from "@/lib/site";
 
 function shortAuthors(names: string[], max: number) {
@@ -87,7 +87,12 @@ export default async function HomePage() {
                 <h2>{issue.month} {issue.year}</h2>
                 <p>Volume {issue.volume} · Issue {String(issue.number).padStart(2, "0")}</p>
                 {issue.highlights.length ? (
-                  <ul className="hero-highlights">{issue.highlights.slice(0, 5).map((h) => <li key={h}>{h}</li>)}</ul>
+                  <ul className="hero-highlights">
+                    {issue.highlights.slice(0, 5).map((h) => {
+                      const art = matchHighlight(h, articles);
+                      return <li key={h}>{art ? <Link href={`/article/${art.slug}`}>{h}</Link> : h}</li>;
+                    })}
+                  </ul>
                 ) : issue.description ? <p style={{ fontSize: ".92rem", color: "#c6d6e2" }}>{excerpt(issue.description, 140)}</p> : null}
                 <p className="cover-card__links">
                   <Link href={`/issue/${issue.slug}`}>Table of contents</Link>
