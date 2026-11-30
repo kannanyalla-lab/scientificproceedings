@@ -28,11 +28,11 @@ export async function retryImport(id: string) {
   redirect(`/admin/import/${id}`);
 }
 
-export async function publishAction(id: string, form: FormData) {
+export async function publishAction(id: string) {
   await requireAdmin();
   const s = await readStatus(id);
   if (s?.state !== "review") redirect(`/admin/import/${id}`);
-  await publishImport(id, form.get("current") === "on");
+  await publishImport(id);
   revalidatePath("/", "layout");
   redirect(`/admin/import/${id}?published=1`);
 }

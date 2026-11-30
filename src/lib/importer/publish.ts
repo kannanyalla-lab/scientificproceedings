@@ -8,6 +8,7 @@ import { db } from "@/db";
 import { articles, issues, pharmaUpdates, scrambleItems, spotterCases } from "@/db/schema";
 import type { Issue } from "@/db/schema";
 import { slugify } from "@/lib/format";
+import { MONTHS } from "@/lib/site";
 import { assetFolder, jobDir, readJson, resultPath, writeStatus } from "./jobs";
 
 type Bundle = {
@@ -54,15 +55,23 @@ export async function existingIssue(b: Bundle): Promise<Issue | null> {
   return bySlug ?? null;
 }
 
-/** Whether the imported issue is newer than every issue on the site. */
+type Dated = { year: number; month: string; volume: number; number: number };
+
+/** Sort key for an issue's date: year, then month, then volume and issue number as tie-breakers. */
+function dateKey(i: Dated) {
+  const m = MONTHS.findIndex((x) => x.slice(0, 3).toLowerCase() === String(i.month).trim().slice(0, 3).toLowerCase()) + 1;
+  return ((i.year * 13 + m) * 1000 + i.volume) * 1000 + i.number;
+}
+
+/** Whether the imported issue is dated later than (or the same as) every issue on the site. */
 export async function isNewest(b: Bundle) {
-  const [latest] = await db.select().from(issues).orderBy(desc(issues.year), desc(issues.volume), desc(issues.number)).limit(1);
-  if (!latest) return true;
-  return b.issue.volume > latest.volume || (b.issue.volume === latest.volume && b.issue.number >= latest.number);
+  const all = await db.select({ year: issues.year, month: issues.month, volume: issues.volume, number: issues.number }).from(issues);
+  const mine = dateKey(b.issue as Dated);
+  return all.every((i) => dateKey(i) <= mine);
 }
 
 /** Puts an imported edition on the site, replacing an earlier copy of the same issue. */
-export async function publishImport(id: string, makeCurrent: boolean) {
+export async function publishImport(id: string) {
   const b = await readResult(id);
   if (!b) throw new Error("This import has no results to publish.");
   const old = await existingIssue(b);
@@ -80,12 +89,10 @@ export async function publishImport(id: string, makeCurrent: boolean) {
       await tx.delete(scrambleItems).where(eq(scrambleItems.issueId, old.id));
       await tx.delete(issues).where(eq(issues.id, old.id));
     }
-    const current = makeCurrent || !!old?.isCurrent;
-    if (current) await tx.update(issues).set({ isCurrent: false });
     let issueSlug = b.issue.slug;
     const [clash] = await tx.select({ id: issues.id }).from(issues).where(eq(issues.slug, issueSlug)).limit(1);
     if (clash) issueSlug = `${issueSlug}-${id.slice(-4)}`;
-    const [iss] = await tx.insert(issues).values({ ...b.issue, slug: issueSlug, description, isCurrent: current, published: true }).returning();
+    const [iss] = await tx.insert(issues).values({ ...b.issue, slug: issueSlug, description, isCurrent: false, published: true }).returning();
 
     const taken = new Set<string>();
     for (const a of b.articles) {
@@ -98,11 +105,12 @@ export async function publishImport(id: string, makeCurrent: boolean) {
     }
     if (b.spotters.length) await tx.insert(spotterCases).values(b.spotters.map((s) => ({ ...s, issueId: iss.id })));
     if (b.scramble.length) await tx.insert(scrambleItems).values(b.scramble.map((s) => ({ ...s, issueId: iss.id })));
-    // If no issue is marked current any more (e.g. the current one was replaced and unticked), mark the newest.
-    const [cur] = await tx.select({ id: issues.id }).from(issues).where(eq(issues.isCurrent, true)).limit(1);
-    if (!cur) {
-      const [newest] = await tx.select({ id: issues.id }).from(issues).orderBy(desc(issues.year), desc(issues.volume), desc(issues.number)).limit(1);
-      if (newest) await tx.update(issues).set({ isCurrent: true }).where(eq(issues.id, newest.id));
+    // The issue with the latest date (year and month printed on the edition) becomes the current issue.
+    const all = await tx.select({ id: issues.id, year: issues.year, month: issues.month, volume: issues.volume, number: issues.number }).from(issues).where(eq(issues.published, true));
+    const newest = all.reduce<(typeof all)[number] | null>((best, i) => (!best || dateKey(i) > dateKey(best) ? i : best), null);
+    if (newest) {
+      await tx.update(issues).set({ isCurrent: false });
+      await tx.update(issues).set({ isCurrent: true }).where(eq(issues.id, newest.id));
     }
     return issueSlug;
   });
