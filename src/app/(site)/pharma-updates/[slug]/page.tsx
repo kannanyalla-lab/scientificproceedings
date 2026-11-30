@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ReadAloud from "@/components/ReadAloud";
 import ShareButton from "@/components/ShareButton";
 import References from "@/components/References";
 import { getPharmaUpdate, issuesById } from "@/lib/queries";
@@ -21,8 +22,11 @@ export default async function PharmaDetail({ params }: PageProps<"/pharma-update
         <div className="container">
           <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>|</span><Link href="/pharma-updates">Pharma Updates</Link></div>
           <span className="eyebrow">Pharma Update{issue ? ` · ${issueLabel(issue)}` : ""}</span>
-          <h1 style={{ maxWidth: 900 }}>{p.title}</h1>
-          <ShareButton path={`/pharma-updates/${p.slug}`} title={p.title} className="btn btn--ghost btn--sm" />
+          <h1 style={{ maxWidth: 900 }} data-speak>{p.title}</h1>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            <ReadAloud label="Listen" what="update" />
+            <ShareButton path={`/pharma-updates/${p.slug}`} title={p.title} className="btn btn--ghost btn--sm" />
+          </div>
         </div>
       </div>
       <div className="container section">
@@ -31,7 +35,7 @@ export default async function PharmaDetail({ params }: PageProps<"/pharma-update
             // eslint-disable-next-line @next/next/no-img-element
             <img src={p.imageUrl} alt="" style={{ borderRadius: 10, marginBottom: 24 }} />
           ) : null}
-          {p.bodyHtml ? <div className="article-body" dangerouslySetInnerHTML={{ __html: p.bodyHtml }} /> : <p>{p.summary}</p>}
+          {p.bodyHtml ? <div className="article-body" data-speak dangerouslySetInnerHTML={{ __html: p.bodyHtml }} /> : <p data-speak>{p.summary}</p>}
           {p.refs.length ? (
             <section>
               <h2 id="references">References</h2>

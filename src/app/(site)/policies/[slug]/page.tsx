@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import JournalFacts from "@/components/JournalFacts";
+import ReadAloud from "@/components/ReadAloud";
 import { fillPolicy, getJournalConfig, getPolicy } from "@/lib/journal-config";
 import { policyText, renderPolicy } from "@/lib/policies";
 import { excerpt } from "@/lib/format";
@@ -22,12 +23,13 @@ export default async function PolicyPage({ params }: PageProps<"/policies/[slug]
       <div className="page-head">
         <div className="container">
           <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>|</span><Link href="/policies">Policies</Link><span aria-hidden>|</span><span>{p.title}</span></div>
-          <h1>{p.title}</h1>
-          <p>{p.summary}</p>
+          <h1 data-speak>{p.title}</h1>
+          <p data-speak>{p.summary}</p>
+          <ReadAloud label="Listen to this page" what="page" />
         </div>
       </div>
       <div className="section"><div className="container about-layout">
-        <div className="prose" dangerouslySetInnerHTML={{ __html: renderPolicy(fillPolicy(p.body, cfg)) }} />
+        <div className="prose" data-speak dangerouslySetInnerHTML={{ __html: renderPolicy(fillPolicy(p.body, cfg)) }} />
         <JournalFacts current={p.slug} />
       </div></div>
     </>
