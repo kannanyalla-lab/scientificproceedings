@@ -176,14 +176,13 @@ sup { font-size: .68em; color: var(--muted); margin-left: 1px; }
 
 /* ---------- Issue page ---------- */
 .issue-layout { display: grid; grid-template-columns: 260px 1fr; gap: 40px; padding-top: 36px; padding-bottom: 60px; }
-/* Sticks while the contents scroll; if taller than the window it scrolls on its own. */
-.issue-aside { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; scrollbar-width: thin; padding-right: 4px; }
+.issue-aside { align-self: stretch; }
 .issue-aside img { border-radius: 8px; box-shadow: var(--shadow); margin-bottom: 16px; }
 .issue-aside nav a { display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 6px; color: var(--ink-soft); font-size: .92rem; }
 .issue-aside nav a:hover { background: var(--brand-tint); text-decoration: none; }
 .issue-group { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 24px; margin-bottom: 24px; scroll-margin-top: 20px; }
 .issue-group > h2 { font-size: 1.3rem; padding: 16px 0 8px; margin: 0; border-bottom: 2px solid var(--brand); display: inline-block; }
-@media (max-width: 860px) { .issue-layout { grid-template-columns: 1fr; } .issue-aside { position: static; max-height: none; overflow: visible; display: grid; grid-template-columns: 120px 1fr; gap: 16px; } }
+@media (max-width: 860px) { .issue-layout { grid-template-columns: 1fr; } .issue-aside { position: static; display: grid; grid-template-columns: 120px 1fr; gap: 16px; } }
 
 /* ---------- Article page ---------- */
 .article-head { background: #fff; border-bottom: 1px solid var(--line); padding: 30px 0; }
@@ -210,7 +209,7 @@ sup { font-size: .68em; color: var(--muted); margin-left: 1px; }
 .side-box dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
 .side-box dt { color: var(--muted); }
 .side-box dd { margin: 0; }
-.article-side { align-self: start; }
+.article-side { align-self: stretch; }
 .cite-box { font-size: .85rem; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; }
 .notice { background: #fff8e6; border: 1px solid #f1dfae; color: #6b5310; padding: 14px 18px; border-radius: 8px; }
 @media (max-width: 960px) { .article-layout { grid-template-columns: 1fr; } .article-side { position: static; } }
@@ -578,7 +577,7 @@ mark { background: #fff1b8; color: inherit; padding: 0 1px; border-radius: 2px; 
 .home-toc__title:hover { color: var(--brand); }
 .home-toc__meta { grid-column: 1; font-size: .82rem; color: var(--muted); }
 .home-toc__links { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; gap: 12px; font-size: .82rem; font-weight: 600; white-space: nowrap; }
-.home-side { display: grid; gap: 0; }
+.home-side { display: grid; gap: 0; align-self: stretch; align-content: start; }
 .home-search > div { display: flex; gap: 8px; }
 .home-search input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font: inherit; font-size: .9rem; }
 .home-search input:focus { outline: none; border-color: var(--brand); }
@@ -671,3 +670,13 @@ mark { background: #fff1b8; color: inherit; padding: 0 1px; border-radius: 2px; 
 .feature-go { margin: 0 0 6px; font-weight: 600; }
 .abstract__full { margin: 18px 0 0; }
 .page-head p.page-blurb { font-size: 1.2rem; color: var(--ink); font-weight: 500; }
+
+/* Side panels: only the most useful boxes on each page stay in view while scrolling.
+   The asides stretch to the full column height so the sticky group can travel. */
+.side-sticky { position: sticky; top: 16px; }
+.facts-side { align-self: stretch; }
+@media (max-height: 640px), (max-width: 960px) { .side-sticky { position: static; } }
+.issue-aside .side-sticky .highlights { font-size: .9rem; line-height: 1.4; }
+.issue-aside .side-sticky .highlights li { margin-bottom: .35em; }
+.issue-aside .side-sticky .side-box { padding-top: 16px; padding-bottom: 16px; }
+.issue-aside nav a { padding-top: 5px; padding-bottom: 5px; }

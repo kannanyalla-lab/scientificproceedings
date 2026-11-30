@@ -45,6 +45,7 @@ export default async function IssuePage({ params }: PageProps<"/issue/[slug]">) 
               <img src={issue.coverUrl} alt={`Cover of ${issueLabel(issue)}`} />
             </Link>
           ) : null}
+          <div className="side-sticky">
           {issue.highlights.length ? (
             <div className="side-box">
               <h3>Issue highlights</h3>
@@ -64,6 +65,7 @@ export default async function IssuePage({ params }: PageProps<"/issue/[slug]">) 
               {spotterGroups.map(([cat, n]) => <a key={cat} href={`#spotters-${cat.toLowerCase()}`}><span>{cat} Spotters</span><span className="muted">{n}</span></a>)}
               {scramble.length ? <a href="#scramble"><span>Scramble</span><span className="muted">{scramble.length}</span></a> : null}
             </nav>
+          </div>
           </div>
         </aside>
         <div>

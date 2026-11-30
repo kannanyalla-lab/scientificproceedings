@@ -191,6 +191,14 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
               {a.correspondingEmail ? <a href={`mailto:${a.correspondingEmail}`}>{a.correspondingEmail}</a> : null}
             </div>
           ) : null}
+          <div className="side-box licence-box">
+            <h3>Open access</h3>
+            <p style={{ marginBottom: 8 }}>
+              © {issue?.year ?? ""} {cfg.copyrightHolder}. Published under the <a href={lic.url} target="_blank" rel="license noopener">{lic.label}</a> licence.
+            </p>
+            <Link href="/policies/open-access">Open access and licensing policy</Link>
+          </div>
+          <div className="side-sticky">
           {headings.length && !abstractOnly ? (
             <div className="side-box no-print">
               <h3>On this page</h3>
@@ -212,12 +220,6 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
               <a href={`/article/${a.slug}/jats?download`} title="JATS XML (for indexing services)">JATS XML</a>
             </div>
           </div>
-          <div className="side-box licence-box">
-            <h3>Open access</h3>
-            <p style={{ marginBottom: 8 }}>
-              © {issue?.year ?? ""} {cfg.copyrightHolder}. Published under the <a href={lic.url} target="_blank" rel="license noopener">{lic.label}</a> licence.
-            </p>
-            <Link href="/policies/open-access">Open access and licensing policy</Link>
           </div>
         </aside>
       </div>
