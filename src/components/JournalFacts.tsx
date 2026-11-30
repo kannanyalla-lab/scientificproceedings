@@ -6,7 +6,7 @@ export default async function JournalFacts({ current }: { current?: string }) {
   const [cfg, policies] = await Promise.all([getJournalConfig(), getPolicies()]);
   const lic = licenceOf(cfg);
   return (
-    <aside>
+    <aside className="facts-side">
       <div className="side-box">
         <h3>Journal information</h3>
         <dl className="journal-facts">
@@ -21,7 +21,7 @@ export default async function JournalFacts({ current }: { current?: string }) {
           <dt>Contact</dt><dd><a href={`mailto:${cfg.contactEmail}`}>{cfg.contactEmail}</a></dd>
         </dl>
       </div>
-      <div className="side-box policy-side">
+      <div className="side-box policy-side side-sticky">
         <h3>Journal policies</h3>
         <Link href="/editorial-board" aria-current={current === "editorial-board" ? "page" : undefined}>Editorial board</Link>
         {policies.map((p) => (

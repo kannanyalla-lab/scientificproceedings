@@ -236,6 +236,7 @@ export default async function HomePage() {
                 </div>
               ) : null}
 
+              <div className="side-sticky">
               <Link className="side-box side-link" href="/pharma-updates">
                 <h3>Pharma Updates</h3>
                 <p>The latest in medicines, treatment guidelines, and safety alerts.</p>
@@ -245,6 +246,7 @@ export default async function HomePage() {
                 <h3>Scramble</h3>
                 <p>Reveal the correct medical term using the clues provided.</p>
               </Link>
+              </div>
             </aside>
           </div>
         </section>
