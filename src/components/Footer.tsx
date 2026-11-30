@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getJournalConfig, licenceOf } from "@/lib/journal-config";
+import { DEFAULT_CONFIG, getJournalConfig, licenceOf } from "@/lib/journal-config";
 
 const CORPORATE_LOGOS = [
   { src: "/brand/aster.png", alt: "Aster DM Healthcare", w: 548 },
@@ -16,9 +16,14 @@ export default async function Footer() {
     <footer className="site-footer">
       <div className="container">
         <div className="footer-grid">
-          <div>
-            <h4>{cfg.title}</h4>
-            <p>A peer-reviewed, open access clinical and scientific research journal published by {cfg.publisher}, {cfg.country}.</p>
+          <div className="footer-brand">
+            <span className="footer-brand__kicker">KIMSHEALTH</span>
+            <span className="footer-brand__name">Scientific Proceedings</span>
+            <p className="footer-brand__tag">A clinical and scientific research journal</p>
+            <p className="footer-eic">
+              <span>Editor-in-Chief</span>
+              {cfg.editorInChief || DEFAULT_CONFIG.editorInChief}
+            </p>
             {cfg.issnPrint || cfg.issnOnline ? (
               <p className="footer-issn">
                 {cfg.issnPrint ? <span>ISSN {cfg.issnPrint} (Print)</span> : null}
@@ -26,38 +31,38 @@ export default async function Footer() {
               </p>
             ) : null}
             <p className="footer-licence">
-              <a href={lic.url} target="_blank" rel="license noopener">{lic.short}</a> · Articles are free to read and share under this licence.
+              Articles are published under the <a href={lic.url} target="_blank" rel="license noopener">{lic.label}</a>.
+              They are free to read and share under this licence.
             </p>
           </div>
           <div>
             <h4>Journal</h4>
             <ul>
-              <li><Link href="/issue/current">Current issue</Link></li>
-              <li><Link href="/issues">Archive</Link></li>
-              <li><Link href="/search">Search articles</Link></li>
               <li><Link href="/about">About the journal</Link></li>
-              <li><Link href="/editorial-board">Editorial board</Link></li>
-              <li><Link href="/contact">Contact</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4>Learn</h4>
-            <ul>
-              <li><Link href="/pharma-updates">Pharma Updates</Link></li>
-              <li><Link href="/radiology-spotters">Spotters</Link></li>
-              <li><Link href="/scramble">Scramble</Link></li>
+              <li><Link href="/editorial-board">Editorial Board</Link></li>
+              <li><Link href="/about#aims-and-scope">Scope of the journal</Link></li>
+              <li><Link href="/policies/publisher">Publisher</Link></li>
+              <li><Link href="/policies/publishing-operations">Publishing operations</Link></li>
             </ul>
           </div>
           <div>
             <h4>Authors</h4>
             <ul>
-              <li><Link href="/submit">Submit a manuscript</Link></li>
               <li><Link href="/policies/author-guidelines">Author guidelines</Link></li>
-              <li><Link href="/policies/peer-review">Peer review</Link></li>
-              <li><Link href="/policies/publication-ethics">Publication ethics</Link></li>
-              <li><Link href="/policies/open-access">Open access and licence</Link></li>
-              <li><Link href="/policies">All policies</Link></li>
+              <li><Link href="/submit">Submit an article</Link></li>
+              <li><Link href="/policies/note-on-style">A note on style</Link></li>
+              <li><Link href="/policies/open-access">Open access</Link></li>
+              <li><Link href="/policies">Editorial policies</Link></li>
             </ul>
+          </div>
+          <div>
+            <h4>Other publications</h4>
+            <ul>
+              <li>
+                <a href={cfg.expressionsUrl || DEFAULT_CONFIG.expressionsUrl} target="_blank" rel="noopener">KIMSHEALTH Expressions</a>
+              </li>
+            </ul>
+            <h4 className="footer-contact"><Link href="/contact">Contact us</Link></h4>
           </div>
         </div>
       </div>

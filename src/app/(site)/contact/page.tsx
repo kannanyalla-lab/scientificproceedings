@@ -16,7 +16,7 @@ export default async function ContactPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org).replace(/</g, "\\u003c") }} />
       <div className="page-head">
         <div className="container">
-          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>›</span><span>Contact</span></div>
+          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>|</span><span>Contact</span></div>
           <h1>Contact</h1>
           <p>Write to the editorial office about submissions, peer review, permissions or corrections.</p>
         </div>

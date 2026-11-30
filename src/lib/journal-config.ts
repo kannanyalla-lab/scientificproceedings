@@ -39,6 +39,8 @@ export type JournalConfig = {
   crossrefDepositorEmail: string;
   googleVerification: string;
   bingVerification: string;
+  /** Web address of KIMSHEALTH Expressions, listed under "Other publications" in the footer. */
+  expressionsUrl: string;
 };
 
 export const LICENCES: Record<string, { label: string; url: string; short: string }> = {
@@ -59,7 +61,7 @@ export const DEFAULT_CONFIG: JournalConfig = {
   issnPrint: "",
   issnOnline: "",
   frequency: "Quarterly",
-  editorInChief: "",
+  editorInChief: "Dr. M.I. Sahadulla",
   contactEmail: "kimsproceedings@kimsglobal.com",
   contactPhone: "",
   siteUrl: "",
@@ -72,6 +74,7 @@ export const DEFAULT_CONFIG: JournalConfig = {
   crossrefDepositorEmail: "",
   googleVerification: "",
   bingVerification: "",
+  expressionsUrl: "https://expressions.kimstvm.tech",
 };
 
 /** Fields the settings form shows, in order, with plain-language help. */
@@ -91,6 +94,7 @@ export const CONFIG_FIELDS: { name: keyof JournalConfig; label: string; hint?: s
   { group: "Website", name: "siteUrl", label: "Public website address", hint: "The address of the live site, e.g. https://proceedings.kimshealth.org. Indexers are given links that start with this. Leave blank while testing on this computer." },
   { group: "Website", name: "googleVerification", label: "Google Search Console code", hint: "Only the code from the google-site-verification tag.", half: true },
   { group: "Website", name: "bingVerification", label: "Bing Webmaster code", hint: "Only the code from the msvalidate.01 tag.", half: true },
+  { group: "Website", name: "expressionsUrl", label: "KIMSHEALTH Expressions link", hint: "Web address for KIMSHEALTH Expressions, shown under \"Other publications\" at the bottom of every page. Leave blank to use https://expressions.kimstvm.tech." },
   { group: "Licence and fees", name: "licence", label: "Licence for articles", type: "select", hint: "Creative Commons licence that readers may reuse articles under. DOAJ prefers CC BY." },
   { group: "Licence and fees", name: "copyrightHolder", label: "Copyright holder", hint: "Usually \"The Authors\" for open access journals.", half: true },
   { group: "Licence and fees", name: "feesStatement", label: "Author fees statement", type: "textarea", hint: "Shown on the Open Access page. Change it if the journal charges any fee." },

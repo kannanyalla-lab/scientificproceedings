@@ -82,9 +82,9 @@ async function Review({ id, published, publishedSlug, justPublished, warnings }:
           <p>Look through the edition below. Open any article to see it as it will appear. Small mistakes can be fixed after publishing under <strong>Articles</strong>; if something is badly wrong, delete this import and upload the PDF again.</p>
           {old ? <div className="notice" style={{ marginBottom: 14 }}><strong>{old.month} {old.year} (Volume {old.volume}, Issue {old.number}) is already on the website.</strong> Publishing replaces it, including any changes made to it in the editor panel.</div> : null}
           <form action={publishAction.bind(null, id)} style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
-            <label style={{ display: "flex", gap: 8, alignItems: "center" }}>
-              <input type="checkbox" name="current" defaultChecked={newest || !!old?.isCurrent} /> Make this the current issue (shown on the home page)
-            </label>
+            <span className="muted" style={{ fontSize: ".9rem" }}>
+              {newest ? "This is the latest-dated edition, so it will become the current issue on the home page." : "A later-dated edition is already on the website, so this one goes to the Archives and the current issue stays the same."}
+            </span>
             <button className="btn btn--primary">Publish to website</button>
           </form>
           <form action={discardAction.bind(null, id)} style={{ marginTop: 12 }}><button className="linklike muted">Delete this import instead</button></form>

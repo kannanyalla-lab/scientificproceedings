@@ -2,17 +2,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { JOURNAL, LOGO_URL, TAGLINE } from "@/lib/site";
+import { JOURNAL, LOGO_URL } from "@/lib/site";
 import HeaderSearch from "./search/HeaderSearch";
 
 const NAV = [
   { href: "/", label: "Home" },
-  { href: "/issue/current", label: "Current Issue", match: "/issue" },
-  { href: "/issues", label: "Archive" },
-  { href: "/pharma-updates", label: "Pharma Updates" },
-  { href: "/radiology-spotters", label: "Spotters" },
-  { href: "/scramble", label: "Scramble" },
+  { href: "/issue/current", label: "Current issue", match: "/issue/" },
+  { href: "/issues", label: "Archives" },
   { href: "/about", label: "About" },
+  { href: "/editorial-board", label: "Editorial board" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Header() {
@@ -25,7 +24,7 @@ export default function Header() {
     <>
       <div className="topbar">
         <div className="container">
-          <span className="topbar__tag">{TAGLINE}</span>
+          <span className="topbar__tag">A KIMSHEALTH Publication</span>
           <div className="topbar__right">
             <HeaderSearch />
             <Link href="/submit">Submit a manuscript</Link>

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { TypeBadge } from "@/components/ArticleCard";
 import {
-  articleCounts, getCurrentIssue, getIssueArticles, getScramble, getSpotters, issuesById, listIssues, listPharmaUpdates, mostRead,
+  getCurrentIssue, getIssueArticles, getScramble, getSpotters, issuesById, listPharmaUpdates, mostRead,
 } from "@/lib/queries";
 import { anchorId, articlePdfHref, excerpt, groupByType, issueLabel, journalRef, pagesOf, typePlural } from "@/lib/format";
-import { JOURNAL, JOURNAL_ABBR, TAGLINE } from "@/lib/site";
+import { JOURNAL_ABBR } from "@/lib/site";
 
 function shortAuthors(names: string[], max: number) {
   return names.length > max ? `${names.slice(0, max).join(", ")} et al.` : names.join(", ");
@@ -12,16 +12,17 @@ function shortAuthors(names: string[], max: number) {
 import { baseUrl, getJournalConfig, issns, licenceOf } from "@/lib/journal-config";
 
 export default async function HomePage() {
-  const issue = await getCurrentIssue();
-  const [articles, allIssues, pharma] = await Promise.all([
+  const [issue, cfg] = await Promise.all([getCurrentIssue(), getJournalConfig()]);
+  const [articles, pharma, issuePharma] = await Promise.all([
     issue ? getIssueArticles(issue.id) : Promise.resolve([]),
-    listIssues(),
     listPharmaUpdates(),
+    issue ? listPharmaUpdates(issue.id) : Promise.resolve([]),
   ]);
+  // Newest first: this issue's updates, then the rest.
+  const latestPharma = [...issuePharma, ...pharma.filter((p) => !issuePharma.some((q) => q.id === p.id))].slice(0, 4);
 
-  const [popular, counts, spots, scramble] = await Promise.all([
+  const [popular, spots, scramble] = await Promise.all([
     mostRead(5),
-    articleCounts(),
     issue ? getSpotters(issue.id) : Promise.resolve([]),
     issue ? getScramble(issue.id) : Promise.resolve([]),
   ]);
@@ -29,14 +30,15 @@ export default async function HomePage() {
   const spot = spots.find((c) => c.imageUrl) ?? spots[0];
   const scr = [...scramble].sort((a, b) => a.scrambled.length - b.scrambled.length)[0];
 
-  // Editor's picks: featured articles first, then original research, then anything with a picture. No repeats.
-  const rank = (a: (typeof articles)[number]) => (a.featured ? 0 : a.articleType === "Original Research" ? 1 : a.imageUrl ? 2 : 3);
-  const ordered = [...articles].sort((a, b) => rank(a) - rank(b));
+  // Editor's picks: the articles the editor ticked as "Editor's pick" (first one leads, up to 4 more below).
+  // Until the editor has picked any, fall back to original research first, then articles with a picture.
+  const chosen = articles.filter((a) => a.featured);
+  const rank = (a: (typeof articles)[number]) => (a.articleType === "Original Research" ? 0 : a.imageUrl ? 1 : 2);
+  const ordered = chosen.length ? chosen : [...articles].sort((a, b) => rank(a) - rank(b));
   const lead = ordered[0];
-  const picks = ordered.slice(1).filter((a) => a.imageUrl).slice(0, 3);
+  const picks = (chosen.length ? ordered.slice(1) : ordered.slice(1).filter((a) => a.imageUrl)).slice(0, 4);
   const leadAbstract = lead ? excerpt(lead.abstract.map((s) => s.text).join(" "), 320) : "";
 
-  const cfg = await getJournalConfig();
   const periodical = {
     "@context": "https://schema.org",
     "@type": "Periodical",
@@ -58,21 +60,20 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(periodical).replace(/</g, "\\u003c") }} />
       <section className="hero">
         <div className="container">
-          <div>
-            <span className="eyebrow">{TAGLINE}</span>
-            <h1>{JOURNAL}</h1>
+          <div className="hero__intro">
+            <span className="hero__kicker">KIMSHEALTH</span>
+            <h1>Scientific Proceedings</h1>
             <p className="lead">
-              Peer-reviewed original research, case reports and clinical updates from the doctors, nurses and
-              scientists of KIMSHEALTH.
+              A {cfg.frequency.toLowerCase()} clinical and scientific research journal to promote medical knowledge, improve
+              clinical practice, encourage innovation, and communicate research findings.
             </p>
+            {issue ? (
+              <p className="hero__issue">
+                Volume {issue.volume} <span aria-hidden>|</span> Issue {String(issue.number).padStart(2, "0")} <span aria-hidden>|</span> {issue.month} {issue.year}
+              </p>
+            ) : null}
             <div className="hero__actions">
-              <Link className="btn btn--primary" href="/issue/current">Read the current issue</Link>
-              <Link className="btn btn--light" href="/submit">Submit a manuscript</Link>
-            </div>
-            <div className="hero__stats">
-              <div><strong>{issue ? issue.volume : "–"}</strong><span>Volume</span></div>
-              <div><strong>{allIssues.length}</strong><span>Issues online</span></div>
-              <div><strong>{articles.length}</strong><span>Articles this issue</span></div>
+              <Link className="btn btn--light" href="/issue/current">Read the current issue</Link>
             </div>
           </div>
           {issue ? (
@@ -88,8 +89,10 @@ export default async function HomePage() {
                 {issue.highlights.length ? (
                   <ul className="hero-highlights">{issue.highlights.slice(0, 5).map((h) => <li key={h}>{h}</li>)}</ul>
                 ) : issue.description ? <p style={{ fontSize: ".92rem", color: "#c6d6e2" }}>{excerpt(issue.description, 140)}</p> : null}
-                <Link href={`/issue/${issue.slug}`}>Table of contents →</Link>
-                {issue.pageImages.length ? <> · <Link href={`/issue/${issue.slug}/read`}>Printed issue →</Link></> : null}
+                <p className="cover-card__links">
+                  <Link href={`/issue/${issue.slug}`}>Table of contents</Link>
+                  {issue.pageImages.length ? <Link href={`/issue/${issue.slug}/read`}>Print issue</Link> : null}
+                </p>
               </div>
             </div>
           ) : null}
@@ -125,12 +128,14 @@ export default async function HomePage() {
                     </div>
                   </article>
                   {picks.length ? (
-                    <div className="pick-grid">
+                    <div className={`pick-grid pick-grid--${picks.length}`}>
                       {picks.map((a) => (
                         <Link key={a.id} className="pick" href={`/article/${a.slug}`}>
                           <span className="pick__img">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img loading="lazy" src={a.imageUrl!} alt="" />
+                            {a.imageUrl ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img loading="lazy" src={a.imageUrl} alt="" />
+                            ) : <span className="pick__ph" aria-hidden>{a.articleType}</span>}
                           </span>
                           <span className="pick__type">{a.articleType}</span>
                           <strong>{a.title}</strong>
@@ -145,7 +150,7 @@ export default async function HomePage() {
               <div className="home-block">
                 <div className="home-block__head">
                   <div><span className="eyebrow">{issue.month} {issue.year} · Volume {issue.volume}, Issue {String(issue.number).padStart(2, "0")}</span><h2>In this issue</h2></div>
-                  <Link href={`/issue/${issue.slug}`}>Full table of contents →</Link>
+                  <Link href={`/issue/${issue.slug}`}>Table of contents →</Link>
                 </div>
                 <div className="home-toc">
                   {groupByType(articles).map(([type, list]) => (
@@ -165,7 +170,7 @@ export default async function HomePage() {
                                 {pagesOf(a) ? <> · pp. {pagesOf(a)}</> : null}
                               </span>
                               <span className="home-toc__links">
-                                <Link href={`/article/${a.slug}#abstract`}>Abstract</Link>
+                                <Link href={`/article/${a.slug}?view=abstract`}>Abstract</Link>
                                 {pdf ? <a href={pdf} target="_blank" rel="noopener">PDF</a> : null}
                               </span>
                             </li>
@@ -179,6 +184,20 @@ export default async function HomePage() {
             </div>
 
             <aside className="home-side">
+              <div className="side-box">
+                <h3>Journal at a glance</h3>
+                <dl className="journal-facts">
+                  <dt>Frequency</dt><dd>{cfg.frequency}</dd>
+                  {cfg.issnPrint ? <><dt>ISSN</dt><dd>{cfg.issnPrint}</dd></> : null}
+                  {cfg.issnOnline ? <><dt>e-ISSN</dt><dd>{cfg.issnOnline}</dd></> : null}
+                  <dt>Access</dt><dd>Free, open access</dd>
+                  <dt>Review</dt><dd><Link href="/policies/peer-review">Peer reviewed</Link></dd>
+                  <dt>Licence</dt><dd><a href={licenceOf(cfg).url} target="_blank" rel="license noopener">{licenceOf(cfg).short}</a></dd>
+                  <dt>Publisher</dt><dd>{cfg.publisher}, {cfg.country}</dd>
+                </dl>
+                <p className="side-more"><Link href="/about">About the journal →</Link> · <Link href="/editorial-board">Editorial board →</Link></p>
+              </div>
+
               <form className="side-box home-search" action="/search" role="search">
                 <h3>Search the journal</h3>
                 <div>
@@ -212,35 +231,15 @@ export default async function HomePage() {
                 </div>
               ) : null}
 
-              <div className="side-box">
-                <h3>Journal at a glance</h3>
-                <dl className="journal-facts">
-                  <dt>Frequency</dt><dd>{cfg.frequency}</dd>
-                  {cfg.issnPrint ? <><dt>ISSN</dt><dd>{cfg.issnPrint}</dd></> : null}
-                  {cfg.issnOnline ? <><dt>e-ISSN</dt><dd>{cfg.issnOnline}</dd></> : null}
-                  <dt>Access</dt><dd>Free, open access</dd>
-                  <dt>Review</dt><dd><Link href="/policies/peer-review">Peer reviewed</Link></dd>
-                  <dt>Licence</dt><dd><a href={licenceOf(cfg).url} target="_blank" rel="license noopener">{licenceOf(cfg).short}</a></dd>
-                  <dt>Publisher</dt><dd>{cfg.publisher}, {cfg.country}</dd>
-                </dl>
-                <p className="side-more"><Link href="/about">About the journal →</Link> · <Link href="/editorial-board">Editorial board →</Link></p>
-              </div>
+              <Link className="side-box side-link" href="/pharma-updates">
+                <h3>Pharma Updates</h3>
+                <p>The latest in medicines, treatment guidelines, and safety alerts.</p>
+              </Link>
 
-              <div className="side-box">
-                <h3>Browse the archive</h3>
-                <div className="mini-issues">
-                  {allIssues.slice(0, 4).map((i) => (
-                    <Link key={i.id} href={`/issue/${i.slug}`} className="mini-issue">
-                      {i.coverUrl ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img loading="lazy" src={i.coverUrl} alt="" />
-                      ) : <span className="mini-issue__ph">{i.volume}</span>}
-                      <span><strong>{i.month} {i.year}</strong><small>Vol {i.volume} · Issue {String(i.number).padStart(2, "0")}{counts.get(i.id) ? ` · ${counts.get(i.id)} articles` : ""}</small></span>
-                    </Link>
-                  ))}
-                </div>
-                <p className="side-more"><Link href="/issues">All issues →</Link></p>
-              </div>
+              <Link className="side-box side-link" href="/scramble">
+                <h3>Scramble</h3>
+                <p>Reveal the correct medical term using the clues provided.</p>
+              </Link>
             </aside>
           </div>
         </section>
@@ -251,48 +250,53 @@ export default async function HomePage() {
       <section className="section section--tint">
         <div className="container">
           <div className="section__head">
-            <div>
-              <span className="eyebrow">Learn and test yourself</span>
-              <h2>Beyond the research</h2>
-            </div>
+            <div><h2><Link href="/pharma-updates">Pharma Updates</Link></h2></div>
+            <Link href="/pharma-updates">All {pharma.length} updates →</Link>
           </div>
-          <div className="tiles beyond">
-            <div className="tile">
-              <span className="tile__icon" aria-hidden>℞</span>
-              <h3><Link href="/pharma-updates">Pharma Updates</Link></h3>
-              <p>The latest in medicines, safety alerts and treatment guidelines.</p>
-              <ul className="beyond__list">
-                {pharma.slice(0, 4).map((p) => <li key={p.id}><Link href={`/pharma-updates/${p.slug}`}>{p.title}</Link></li>)}
-              </ul>
-              <Link className="tile__go" href="/pharma-updates">All {pharma.length} updates →</Link>
-            </div>
-            <div className="tile">
+          <p className="beyond__blurb">The latest in medicines, treatment guidelines, and safety alerts.</p>
+          <div className="pharma-strip">
+            {latestPharma.map((p) => (
+              <Link key={p.id} className="pick" href={`/pharma-updates/${p.slug}`}>
+                <span className="pick__img">
+                  {p.imageUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img loading="lazy" src={p.imageUrl} alt="" />
+                  ) : <span className="pick__ph" aria-hidden>℞</span>}
+                </span>
+                <strong>{p.title}</strong>
+              </Link>
+            ))}
+          </div>
+
+          <div className="section__head learning-head">
+            <div><h2>Learning</h2></div>
+          </div>
+          <div className="learning">
+            <Link className="tile learning__tile" href="/radiology-spotters">
               {spot?.imageUrl ? (
-                <Link className="beyond__img" href="/radiology-spotters" tabIndex={-1} aria-hidden="true">
+                <span className="beyond__img">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img loading="lazy" src={spot.imageUrl} alt="" />
-                </Link>
-              ) : <span className="tile__icon" aria-hidden>◐</span>}
-              <h3><Link href="/radiology-spotters">Spotters</Link></h3>
-              <p>{spot ? excerpt(spot.question, 120) : "Case-based image quizzes in radiology and dermatology."} Make your call, then reveal the answer.</p>
-              <Link className="tile__go" href="/radiology-spotters">Take the quiz →</Link>
-            </div>
-            <div className="tile">
-              <span className="tile__icon" aria-hidden>⁂</span>
-              <h3><Link href="/scramble">Scramble</Link></h3>
+                </span>
+              ) : null}
+              <h3>Spotters</h3>
+              <p className="beyond__blurb">A case-based quiz on diagnostic imaging.</p>
+              <span className="tile__go">Take the quiz →</span>
+            </Link>
+            <Link className="tile learning__tile" href="/scramble">
               {scr ? (
-                <div className="beyond__scr">
+                <span className="beyond__scr" aria-hidden>
                   <span className="beyond__letters">
                     {scr.scrambled.toUpperCase().split(/\s+/).map((w, j) => (
                       <span key={j}>{w.split("").map((ch, k) => <b key={k}>{ch}</b>)}</span>
                     ))}
                   </span>
-                  <small>{scr.specialty}: {excerpt(scr.clue, 90)}</small>
-                </div>
+                </span>
               ) : null}
-              <p>Unjumble the letters to reveal medical terms across specialties.</p>
-              <Link className="tile__go" href="/scramble">Play now →</Link>
-            </div>
+              <h3>Scramble</h3>
+              <p className="beyond__blurb">Reveal the correct medical term using the clues provided.</p>
+              <span className="tile__go">Play now →</span>
+            </Link>
           </div>
         </div>
       </section>

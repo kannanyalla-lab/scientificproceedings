@@ -14,7 +14,7 @@ export default async function EditorialBoardPage() {
     <>
       <div className="page-head">
         <div className="container">
-          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>›</span><Link href="/policies">Policies</Link><span aria-hidden>›</span><span>Editorial board</span></div>
+          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>|</span><Link href="/policies">Policies</Link><span aria-hidden>|</span><span>Editorial board</span></div>
           <h1>Editorial board</h1>
           <p>The editors responsible for {cfg.title}{issue ? `, as listed in ${issueLabel(issue)}` : ""}.</p>
         </div>

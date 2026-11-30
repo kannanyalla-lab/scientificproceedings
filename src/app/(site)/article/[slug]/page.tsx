@@ -39,6 +39,8 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
   const data = await getArticleBySlug(slug);
   if (!data) notFound();
   const { article: a, issue } = data;
+  // ?view=abstract shows the abstract on its own, with a link to the full text.
+  const abstractOnly = sp.view === "abstract" && a.abstract.length > 0;
   after(() => incrementViews(a.id));
 
   const siblings = issue ? await getIssueArticles(issue.id) : [];
@@ -48,7 +50,6 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
 
   const cite = citation(a, issue);
   const pdf = articlePdfHref(a, issue);
-  const printedPage = issue && a.pageStart && issue.pageImages.length ? parseInt(a.pageStart, 10) + issue.pageOffset : null;
   const pages = pagesOf(a);
   const headings = [...(a.bodyHtml || "").matchAll(/<h2[^>]*id="([^"]+)"[^>]*>(.*?)<\/h2>/g)].map((m) => ({ id: m[1], text: m[2].replace(/<[^>]+>/g, "") }));
 
@@ -100,8 +101,8 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
       <div className="article-head">
         <div className="container">
           <div className="crumbs no-print">
-            <Link href="/">Home</Link><span aria-hidden>›</span>
-            {issue ? <><Link href={`/issue/${issue.slug}`}>{issue.month} {issue.year}</Link><span aria-hidden>›</span><Link href={`/issue/${issue.slug}#${anchorId(a.articleType)}`}>{a.articleType}</Link></> : <span>{a.articleType}</span>}
+            <Link href="/">Home</Link><span aria-hidden>|</span>
+            {issue ? <><Link href={`/issue/${issue.slug}`}>{issue.month} {issue.year}</Link><span aria-hidden>|</span><Link href={`/issue/${issue.slug}#${anchorId(a.articleType)}`}>{a.articleType}</Link></> : <span>{a.articleType}</span>}
           </div>
           <p className="print-only"><strong>{JOURNAL}</strong></p>
           <TypeBadge type={a.articleType} />
@@ -109,9 +110,10 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
           <p className="article-authors"><Authors authors={a.authors} /></p>
           <p className="article-meta"><em>{JOURNAL}</em>{issue ? ` · ${issueLabel(issue)}` : ""}{pages ? ` · Pages ${pages}` : ""}{a.doi ? <> · DOI <a href={`https://doi.org/${a.doi}`}>{a.doi}</a></> : null}</p>
           <div className="article-actions">
-            <a className="btn btn--ghost" href="#abstract">Abstract</a>
+            {abstractOnly
+              ? <Link className="btn btn--ghost" href={`/article/${a.slug}`}>Full text</Link>
+              : <Link className="btn btn--ghost" href={`/article/${a.slug}?view=abstract`}>Abstract</Link>}
             {pdf ? <a className="btn btn--primary" href={pdf} target="_blank" rel="noopener">PDF</a> : null}
-            {printedPage ? <Link className="btn btn--ghost" href={`/issue/${issue!.slug}/read#img-${printedPage}`}>View printed pages</Link> : null}
             <PrintButton auto={sp.mode === "print"} />
             <ShareButton path={`/article/${a.slug}`} title={a.title} className="btn btn--ghost" />
             <CopyButton text={cite} label="Cite" className="btn btn--ghost" />
@@ -135,8 +137,12 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
                 {a.keywords.map((k) => <Link key={k} className="chip" href={`/search?q=${encodeURIComponent(k)}`}>{k}</Link>)}
               </p>
             ) : null}
+            {abstractOnly ? (
+              <p className="abstract__full no-print"><Link className="btn btn--primary" href={`/article/${a.slug}`}>View full text</Link></p>
+            ) : null}
           </section>
 
+          {abstractOnly ? null : <>
           {a.bodyHtml ? <div dangerouslySetInnerHTML={{ __html: a.bodyHtml }} /> : (
             pdf ? <p className="notice no-print">The full text of this article is available as a <a href={pdf} target="_blank" rel="noopener">PDF</a>.</p> : null
           )}
@@ -159,6 +165,7 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
             <div style={{ maxWidth: "48%" }}>{prev ? <><div className="muted" style={{ fontSize: ".8rem" }}>← Previous</div><Link href={`/article/${prev.slug}`}>{prev.title}</Link></> : null}</div>
             <div style={{ maxWidth: "48%", textAlign: "right" }}>{next ? <><div className="muted" style={{ fontSize: ".8rem" }}>Next →</div><Link href={`/article/${next.slug}`}>{next.title}</Link></> : null}</div>
           </nav>
+          </>}
         </div>
 
         <aside className="article-side">
@@ -184,7 +191,7 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
               {a.correspondingEmail ? <a href={`mailto:${a.correspondingEmail}`}>{a.correspondingEmail}</a> : null}
             </div>
           ) : null}
-          {headings.length ? (
+          {headings.length && !abstractOnly ? (
             <div className="side-box no-print">
               <h3>On this page</h3>
               <nav style={{ display: "grid", gap: 4 }}>
