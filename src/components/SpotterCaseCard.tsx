@@ -42,7 +42,7 @@ export default function SpotterCaseCard({ caseNo, imageUrl, images, question, di
               <label htmlFor={`g-${key}`}>Your diagnosis (optional)</label>
               <input id={`g-${key}`} type="text" value={guess} onChange={(e) => setGuess(e.target.value)} placeholder="Type your answer before revealing" />
             </div>
-            <div><button className="btn btn--primary" type="submit">Reveal answer</button></div>
+            <div><button className="btn btn--primary" type="submit">Reveal the answer</button></div>
           </form>
         ) : (
           <div className="spot__answer" aria-live="polite">

@@ -21,7 +21,7 @@ export default async function PolicyPage({ params }: PageProps<"/policies/[slug]
     <>
       <div className="page-head">
         <div className="container">
-          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>›</span><Link href="/policies">Policies</Link><span aria-hidden>›</span><span>{p.title}</span></div>
+          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>|</span><Link href="/policies">Policies</Link><span aria-hidden>|</span><span>{p.title}</span></div>
           <h1>{p.title}</h1>
           <p>{p.summary}</p>
         </div>

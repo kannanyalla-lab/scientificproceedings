@@ -14,7 +14,7 @@ export default async function AboutPage() {
     <>
       <div className="page-head">
         <div className="container">
-          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>›</span><span>About</span></div>
+          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>|</span><span>About</span></div>
           <h1>About the journal</h1>
           <p>
             {JOURNAL} is a peer-reviewed, open access clinical and scientific research journal published {cfg.frequency.toLowerCase()} by {PUBLISHER}.
@@ -24,7 +24,7 @@ export default async function AboutPage() {
       </div>
       <div className="section"><div className="container about-layout">
         <div className="prose">
-          <h2>Aims and scope</h2>
+          <h2 id="aims-and-scope">Aims and scope</h2>
           {issue?.description ? <p>{issue.description}</p> : null}
           <p>
             The journal publishes work from across clinical medicine, surgery, nursing, pharmacy and allied health

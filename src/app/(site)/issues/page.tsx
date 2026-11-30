@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { articleCounts, listIssues } from "@/lib/queries";
+import { listIssues } from "@/lib/queries";
 import { pad2 } from "@/lib/format";
 
-export const metadata: Metadata = { title: "Archive", description: "Every published issue of KIMSHEALTH Scientific Proceedings." };
+export const metadata: Metadata = { title: "Archives", description: "Every published issue of KIMSHEALTH Scientific Proceedings." };
 
 export default async function ArchivePage() {
-  const [issues, counts] = await Promise.all([listIssues(), articleCounts()]);
+  const issues = await listIssues();
   const years = new Map<number, typeof issues>();
   for (const i of issues) {
     if (!years.has(i.year)) years.set(i.year, []);
@@ -16,8 +16,8 @@ export default async function ArchivePage() {
     <>
       <div className="page-head">
         <div className="container">
-          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>›</span><span>Archive</span></div>
-          <h1>Archive</h1>
+          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>|</span><span>Archives</span></div>
+          <h1>Archives</h1>
           <p>Browse every published issue, newest first.</p>
         </div>
       </div>
@@ -36,7 +36,6 @@ export default async function ArchivePage() {
                   <div>
                     <strong style={{ fontFamily: "var(--serif)", fontSize: "1.1rem" }}>{i.month} {i.year}</strong>
                     <div className="muted" style={{ fontSize: ".9rem" }}>Volume {i.volume} · Issue {pad2(i.number)}</div>
-                    <div style={{ fontSize: ".85rem", marginTop: 8 }}>{counts.get(i.id) ?? 0} articles</div>
                     {i.isCurrent ? <span className="badge" style={{ marginTop: 8 }}>Current</span> : null}
                   </div>
                 </Link>

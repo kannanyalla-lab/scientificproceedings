@@ -13,7 +13,7 @@ function Actions({ a, issue }: { a: Article; issue?: Issue | null }) {
   const pdf = articlePdfHref(a, issue);
   return (
     <div className="card__actions">
-      <Link href={`/article/${a.slug}#abstract`}>Abstract</Link>
+      <Link href={`/article/${a.slug}?view=abstract`}>Abstract</Link>
       {pdf ? <a href={pdf} target="_blank" rel="noopener">PDF</a> : null}
       <Link href={`/article/${a.slug}?mode=print`}>Print</Link>
       <ShareButton path={`/article/${a.slug}`} title={a.title} />

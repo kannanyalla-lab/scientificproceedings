@@ -35,7 +35,7 @@ export default function SearchClient({ initialQ, initialKind, initialType, initi
     <>
       <div className="page-head">
         <div className="container">
-          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>›</span><span>Search</span></div>
+          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>|</span><span>Search</span></div>
           <h1>Search the journal</h1>
           <p>Results appear as you type. Search article titles, authors, keywords, abstracts and full text, plus issues, Pharma Updates, Spotters, Scramble and site pages.</p>
           <form className="search-big" role="search" onSubmit={(e) => e.preventDefault()}>

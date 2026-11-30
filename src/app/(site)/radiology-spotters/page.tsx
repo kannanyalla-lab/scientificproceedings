@@ -3,7 +3,7 @@ import Link from "next/link";
 import IssueSwitcher from "@/components/IssueSwitcher";
 import SpotterCaseCard from "@/components/SpotterCaseCard";
 import { getSpotters, issuesWith } from "@/lib/queries";
-import { issueShort } from "@/lib/format";
+import { byline, issueShort } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Spotters", description: "Case-based image quizzes in radiology and dermatology." };
 
@@ -16,9 +16,9 @@ export default async function SpottersPage({ searchParams }: PageProps<"/radiolo
     <>
       <div className="page-head">
         <div className="container">
-          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>›</span><span>Spotters</span></div>
+          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>|</span><span>Spotters</span></div>
           <h1>Spotters</h1>
-          <p>Case-based image quizzes in radiology and dermatology. Study each image, commit to an answer, then reveal it. Click an image to enlarge it.</p>
+          <p>Case-based image quizzes in radiology, dermatology, and other specialties. Study each image, commit to an answer, then reveal it. Click an image to enlarge it.</p>
         </div>
       </div>
       <div className="container section">
@@ -34,7 +34,7 @@ export default async function SpottersPage({ searchParams }: PageProps<"/radiolo
                   <h2>{cat} Spotters</h2>
                   <p className="muted">
                     {cat === "Radiology" ? "A case-based quiz on diagnostic imaging." : `A case-based quiz featuring clinical images in ${cat}.`}
-                    {by ? <> Contributed by {by}</> : null}
+                    {by ? <> Contributed by {byline(by)}</> : null}
                   </p>
                   {group.map((c) => <SpotterCaseCard key={c.id} caseNo={c.caseNo} category={c.category} options={c.options} imageUrl={c.imageUrl} images={c.images} question={c.question} diagnosis={c.diagnosis} findings={c.findings} />)}
                 </section>

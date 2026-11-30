@@ -77,7 +77,7 @@ export const ENTITIES: Record<string, EntityConfig> = {
       { name: "doi", label: "DOI", type: "text", half: true },
       { name: "sortOrder", label: "Order within issue", type: "number", half: true },
       { name: "slug", label: "URL slug", type: "text", hint: "Leave blank to generate from the title." },
-      { name: "featured", label: "Feature in home page highlights", type: "checkbox" },
+      { name: "featured", label: "Editor's pick (shown in \"Editor's picks\" on the home page; tick 4 or 5 per issue)", type: "checkbox" },
       { name: "published", label: "Published (visible on the site)", type: "checkbox" },
     ],
   },

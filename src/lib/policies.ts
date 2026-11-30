@@ -144,6 +144,77 @@ Article metadata is available to indexing services and the public through an [OA
 The journal intends to join a recognised digital preservation service, such as CLOCKSS, Portico or the PKP Preservation Network, and will list it here once it has.`,
   },
   {
+    slug: "publisher",
+    title: "Publisher",
+    summary: "Who publishes the journal.",
+    checks: ["The publisher's name, address and description", "Who owns the journal and who funds it"],
+    body: `{{journal}} is published {{frequency}} by {{publisher}}.
+
+## About the publisher
+{{publisher}} is a healthcare group based in Trivandrum, Kerala, India. The journal is the group's clinical and scientific research publication and gives its doctors, nurses, pharmacists and scientists a place to share their work.
+
+## Ownership and funding
+The journal is owned and fully funded by {{publisher}}. {{fees}} The journal carries no advertising.
+
+## Address
+{{address}}
+
+Email: {{email}}`,
+  },
+  {
+    slug: "publishing-operations",
+    title: "Publishing operations",
+    summary: "How an article moves from submission to publication.",
+    checks: ["The issue months and when each issue goes online", "Who copy-edits and typesets the journal"],
+    body: `{{journal}} is published {{frequency}}. Each issue appears in print and on this website at the same time.
+
+## From submission to publication
+1. **Submission**: manuscripts are received through the [submission form](/submit) or by email to {{email}}.
+2. **Review**: each manuscript is checked by the editorial office and peer reviewed (see the [peer review policy](/policies/peer-review)).
+3. **Acceptance**: accepted manuscripts are scheduled for an issue.
+4. **Production**: articles are copy-edited, typeset and laid out for print. The corresponding author is sent proofs to check.
+5. **Publication**: the issue is printed and every article is published on this website with its full text, a PDF and the page images of the printed issue.
+
+## Corrections
+Corrections and retractions are handled as described in the [publication ethics](/policies/publication-ethics) policy.
+
+## Indexing and metadata
+Article metadata is shared with indexing services through the journal's [OAI-PMH interface](/oai?verb=Identify) and [RSS feed](/feed.xml).`,
+  },
+  {
+    slug: "note-on-style",
+    title: "A note on style",
+    summary: "House style for spelling, numbers, abbreviations and references.",
+    checks: ["British or American spelling", "Any house rules the editors apply when copy-editing"],
+    body: `These are the style points the editors apply when preparing articles for publication. Following them makes review and copy-editing quicker.
+
+## Language
+- Write in clear, plain English. Prefer short sentences and the active voice.
+- Use British spelling consistently (for example, *haemoglobin*, *paediatric*, *oesophagus*).
+
+## Numbers and units
+- Use SI units. Give drug doses in mg, mcg or units, never with abbreviations that can be misread.
+- Spell out numbers from one to nine, except with units (5 mg, 3 days) and in tables.
+- Give percentages with the number they are based on, for example 12 of 40 (30%).
+
+## Abbreviations
+- Spell out every abbreviation at first use, followed by the abbreviation in brackets.
+- Avoid abbreviations in the title and keep them to a minimum in the abstract.
+
+## Drug names
+- Use generic (non-proprietary) names. A brand name may follow in brackets when it matters.
+
+## Figures and tables
+- Number figures and tables in the order they are cited, and give each a caption that makes sense on its own.
+- Remove anything that could identify a patient.
+
+## References
+- Number references in the order they are cited and use Vancouver style.
+- Give a DOI or PMID wherever one exists.
+
+See the full [author guidelines](/policies/author-guidelines).`,
+  },
+  {
     slug: "privacy",
     title: "Privacy statement",
     summary: "How personal information is used.",

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Authors from "@/components/Authors";
 import { getCurrentIssue, getIssueArticles, getIssueBySlug, getScramble, getSpotters, listPharmaUpdates } from "@/lib/queries";
-import { articlePdfHref, issueLabel, pagesOf } from "@/lib/format";
+import { articlePdfHref, byline, issueLabel, pagesOf } from "@/lib/format";
 
 export async function generateMetadata({ params }: PageProps<"/issue/[slug]">): Promise<Metadata> {
   const issue = await getIssueBySlug((await params).slug);
@@ -25,14 +25,14 @@ export default async function IssuePage({ params }: PageProps<"/issue/[slug]">) 
     <>
       <div className="page-head">
         <div className="container">
-          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>›</span><Link href="/issues">Archive</Link><span aria-hidden>›</span><span>{issue.month} {issue.year}</span></div>
+          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>|</span><Link href="/issues">Archives</Link><span aria-hidden>|</span><span>{issue.month} {issue.year}</span></div>
           <span className="eyebrow">{current?.id === issue.id ? "Current issue" : "Past issue"}</span>
           <h1>{issue.month} {issue.year}</h1>
-          <p>{issueLabel(issue)} · {articles.length} article{articles.length === 1 ? "" : "s"}</p>
+          <p className="issue-vol">Volume {issue.volume} · Issue {String(issue.number).padStart(2, "0")}</p>
           {hasPages || issue.pdfUrl ? (
             <div className="article-actions">
-              {hasPages ? <Link className="btn btn--primary" href={`/issue/${issue.slug}/read`}>Read the printed issue</Link> : null}
-              <a className="btn btn--ghost" href={`/issue/${issue.slug}/pdf?download`}>Download full issue (PDF)</a>
+              {hasPages ? <Link className="btn btn--primary" href={`/issue/${issue.slug}/read`}>View print issue</Link> : null}
+              <a className="btn btn--ghost" href={`/issue/${issue.slug}/pdf?download`}>Download PDF</a>
             </div>
           ) : null}
         </div>
@@ -58,7 +58,6 @@ export default async function IssuePage({ params }: PageProps<"/issue/[slug]">) 
               {pharma.length ? <a href="#pharma"><span>Pharma Updates</span><span className="muted">{pharma.length}</span></a> : null}
               {spotterGroups.map(([cat, n]) => <a key={cat} href={`#spotters-${cat.toLowerCase()}`}><span>{cat} Spotters</span><span className="muted">{n}</span></a>)}
               {scramble.length ? <a href="#scramble"><span>Scramble</span><span className="muted">{scramble.length}</span></a> : null}
-              {issue.editorialBoard.length ? <Link href={`/about#board`}><span>Editorial board</span></Link> : null}
             </nav>
           </div>
         </aside>
@@ -75,7 +74,7 @@ export default async function IssuePage({ params }: PageProps<"/issue/[slug]">) 
                     <h3><Link href={`/article/${a.slug}`}>{a.title}</Link></h3>
                     <p className="card__authors"><Authors authors={a.authors} /></p>
                     <div className="card__actions">
-                      <Link href={`/article/${a.slug}#abstract`}>Abstract</Link>
+                      <Link href={`/article/${a.slug}?view=abstract`}>Abstract</Link>
                       <Link href={`/article/${a.slug}`}>Full text</Link>
                       {pdf ? <a href={pdf} target="_blank" rel="noopener">PDF{pagesOf(a) ? ` (pp. ${pagesOf(a)})` : ""}</a> : null}
                     </div>
@@ -94,7 +93,8 @@ export default async function IssuePage({ params }: PageProps<"/issue/[slug]">) 
           {pharma.length ? (
             <section id="pharma" className="issue-group">
               <h2>Pharma Updates</h2>
-              {issue.pharmaContributors ? <p className="muted">{issue.pharmaContributors}</p> : null}
+              <p className="feature-blurb">Stay informed with the latest in medicines and treatment guidelines.</p>
+              {issue.pharmaContributors ? <p className="feature-by">By {byline(issue.pharmaContributors)}</p> : null}
               {pharma.map((p) => (
                 <article key={p.id} className="toc-row toc-row--simple">
                   <div>
@@ -106,19 +106,21 @@ export default async function IssuePage({ params }: PageProps<"/issue/[slug]">) 
             </section>
           ) : null}
 
-          {spotterGroups.map(([cat, n]) => (
+          {spotterGroups.map(([cat]) => (
             <section key={cat} id={`spotters-${cat.toLowerCase()}`} className="issue-group">
               <h2>{cat} Spotters</h2>
-              {(cat === "Radiology" ? issue.spotterContributors : issue.dermSpotterContributors) ? <p className="muted">{cat === "Radiology" ? issue.spotterContributors : issue.dermSpotterContributors}</p> : null}
-              <p>{cat === "Radiology" ? "A case-based quiz on diagnostic imaging" : `A case-based quiz featuring clinical images in ${cat}`}: {n} cases. <Link href={`/radiology-spotters?issue=${issue.slug}#${cat.toLowerCase()}`}>Take the quiz →</Link></p>
+              <p className="feature-blurb">{cat === "Radiology" ? "A case-based quiz on diagnostic imaging." : `A case-based quiz featuring clinical images in ${cat.toLowerCase()}.`}</p>
+              {(cat === "Radiology" ? issue.spotterContributors : issue.dermSpotterContributors) ? <p className="feature-by">By {byline(cat === "Radiology" ? issue.spotterContributors : issue.dermSpotterContributors)}</p> : null}
+              <p className="feature-go"><Link href={`/radiology-spotters?issue=${issue.slug}#${cat.toLowerCase()}`}>Take the quiz →</Link></p>
             </section>
           ))}
 
           {scramble.length ? (
             <section id="scramble" className="issue-group">
               <h2>Scramble</h2>
-              {issue.scrambleContributors ? <p className="muted">{issue.scrambleContributors}</p> : null}
-              <p>Unscramble {scramble.length} medical terms across {new Set(scramble.map((s) => s.specialty)).size} specialties. <Link href={`/scramble?issue=${issue.slug}`}>Play now →</Link></p>
+              <p className="feature-blurb">Unscramble {scramble.length} medical terms across different specialties using the clues provided.</p>
+              {issue.scrambleContributors ? <p className="feature-by">By {byline(issue.scrambleContributors)}</p> : null}
+              <p className="feature-go"><Link href={`/scramble?issue=${issue.slug}`}>Play now →</Link></p>
             </section>
           ) : null}
           <p className="no-print"><a href="#main">↑ Back to top</a></p>

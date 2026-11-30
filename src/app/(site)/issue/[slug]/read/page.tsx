@@ -25,7 +25,7 @@ export default async function ReadIssuePage({ params }: PageProps<"/issue/[slug]
     <>
       <div className="page-head">
         <div className="container">
-          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>›</span><Link href={`/issue/${issue.slug}`}>{issue.month} {issue.year}</Link><span aria-hidden>›</span><span>Printed issue</span></div>
+          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>|</span><Link href={`/issue/${issue.slug}`}>{issue.month} {issue.year}</Link><span aria-hidden>|</span><span>Printed issue</span></div>
           <h1>Printed issue</h1>
           <p>{issueLabel(issue)} · {issue.pageImages.length} pages</p>
           <div className="article-actions">

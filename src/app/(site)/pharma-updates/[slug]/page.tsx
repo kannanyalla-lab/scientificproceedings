@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import ShareButton from "@/components/ShareButton";
 import References from "@/components/References";
 import { getPharmaUpdate, issuesById } from "@/lib/queries";
-import { excerpt, issueLabel } from "@/lib/format";
+import { byline, excerpt, issueLabel } from "@/lib/format";
 
 export async function generateMetadata({ params }: PageProps<"/pharma-updates/[slug]">): Promise<Metadata> {
   const p = await getPharmaUpdate((await params).slug);
@@ -19,7 +19,7 @@ export default async function PharmaDetail({ params }: PageProps<"/pharma-update
     <>
       <div className="page-head">
         <div className="container">
-          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>›</span><Link href="/pharma-updates">Pharma Updates</Link></div>
+          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>|</span><Link href="/pharma-updates">Pharma Updates</Link></div>
           <span className="eyebrow">Pharma Update{issue ? ` · ${issueLabel(issue)}` : ""}</span>
           <h1 style={{ maxWidth: 900 }}>{p.title}</h1>
           <ShareButton path={`/pharma-updates/${p.slug}`} title={p.title} className="btn btn--ghost btn--sm" />
@@ -38,7 +38,7 @@ export default async function PharmaDetail({ params }: PageProps<"/pharma-update
               <References refs={p.refs} />
             </section>
           ) : null}
-          {issue?.pharmaContributors ? <p className="muted" style={{ fontSize: ".9rem" }}>{issue.pharmaContributors}</p> : null}
+          {issue?.pharmaContributors ? <p className="muted" style={{ fontSize: ".9rem" }}>Compiled by {byline(issue.pharmaContributors)}</p> : null}
           <p><Link href="/pharma-updates">← All pharma updates</Link></p>
         </div>
       </div>

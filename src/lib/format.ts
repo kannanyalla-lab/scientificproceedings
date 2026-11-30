@@ -95,3 +95,18 @@ export function articlePdfHref(a: Pick<Article, "slug" | "pdfUrl" | "pageStart">
   if (a.pageStart && issue?.pageImages?.length) return `/article/${a.slug}/pdf`;
   return null;
 }
+
+/**
+ * Contributor credit for Pharma Updates, Spotters and Scramble, as one tidy line:
+ * drops the old "Pharma Updates are brought to you by ..." sentence and joins the
+ * names to the department with a comma ("Hilal SM, Department of ...").
+ */
+export function byline(text: string | null | undefined) {
+  if (!text) return "";
+  return text
+    .replace(/\s*Pharma Updates are brought to you by[^.]*(\.[^.]*?)*?\.\s*$/i, "")
+    .replace(/^\s*(compiled by|contributed by|by)\s+/i, "")
+    .replace(/\.\s+(Department|Dept\.?)\b/g, ", $1")
+    .trim()
+    .replace(/[^.]$/, (c) => c + ".");
+}
