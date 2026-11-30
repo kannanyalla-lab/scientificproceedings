@@ -8,6 +8,7 @@ import { TypeBadge } from "@/components/ArticleCard";
 import CopyButton from "@/components/CopyButton";
 import PrintButton from "@/components/PrintButton";
 import ShareButton from "@/components/ShareButton";
+import ReadAloud from "@/components/ReadAloud";
 import References from "@/components/References";
 import { getArticleBySlug, getIssueArticles, incrementViews } from "@/lib/queries";
 import { anchorId, articlePdfHref, citation, excerpt, issueLabel, pagesOf } from "@/lib/format";
@@ -106,10 +107,11 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
           </div>
           <p className="print-only"><strong>{JOURNAL}</strong></p>
           <TypeBadge type={a.articleType} />
-          <h1>{a.title}</h1>
-          <p className="article-authors"><Authors authors={a.authors} /></p>
+          <h1 data-speak>{a.title}</h1>
+          <p className="article-authors" data-speak><Authors authors={a.authors} /></p>
           <p className="article-meta"><em>{JOURNAL}</em>{issue ? ` · ${issueLabel(issue)}` : ""}{pages ? ` · Pages ${pages}` : ""}{a.doi ? <> · DOI <a href={`https://doi.org/${a.doi}`}>{a.doi}</a></> : null}</p>
           <div className="article-actions">
+            <ReadAloud label={abstractOnly ? "Listen to abstract" : "Listen to article"} />
             {abstractOnly
               ? <Link className="btn btn--ghost" href={`/article/${a.slug}`}>Full text</Link>
               : <Link className="btn btn--ghost" href={`/article/${a.slug}?view=abstract`}>Abstract</Link>}
@@ -123,7 +125,7 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
 
       <div className="container article-layout">
         <div className="article-body">
-          <section id="abstract" className="abstract">
+          <section id="abstract" className="abstract" data-speak>
             <h2>Abstract</h2>
             {a.abstract.length ? a.abstract.map((s, i) => (
               <div key={i}>
@@ -143,12 +145,12 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
           </section>
 
           {abstractOnly ? null : <>
-          {a.bodyHtml ? <div dangerouslySetInnerHTML={{ __html: a.bodyHtml }} /> : (
+          {a.bodyHtml ? <div data-speak dangerouslySetInnerHTML={{ __html: a.bodyHtml }} /> : (
             pdf ? <p className="notice no-print">The full text of this article is available as a <a href={pdf} target="_blank" rel="noopener">PDF</a>.</p> : null
           )}
 
           {a.notesHtml ? (
-            <section className="declarations">
+            <section className="declarations" data-speak>
               <h2 id="declarations">Declarations</h2>
               <div dangerouslySetInnerHTML={{ __html: a.notesHtml }} />
             </section>

@@ -43,6 +43,7 @@ export default async function Footer() {
               <li><Link href="/about#aims-and-scope">Scope of the journal</Link></li>
               <li><Link href="/policies/publisher">Publisher</Link></li>
               <li><Link href="/policies/publishing-operations">Publishing operations</Link></li>
+              <li><Link href="/accessibility">Accessibility</Link></li>
             </ul>
           </div>
           <div>

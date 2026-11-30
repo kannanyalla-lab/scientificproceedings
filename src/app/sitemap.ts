@@ -16,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     db.select({ slug: pharmaUpdates.slug, u: pharmaUpdates.updatedAt }).from(pharmaUpdates).where(eq(pharmaUpdates.published, true)),
     getPolicies(),
   ]);
-  const fixed = ["", "/issues", "/issue/current", "/about", "/editorial-board", "/contact", "/policies", "/submit", "/pharma-updates", "/radiology-spotters", "/scramble"]
+  const fixed = ["", "/issues", "/issue/current", "/about", "/editorial-board", "/contact", "/policies", "/submit", "/pharma-updates", "/radiology-spotters", "/scramble", "/accessibility"]
     .map((p) => ({ url: SITE + p, changeFrequency: "monthly" as const, priority: p === "" ? 1 : 0.5 }));
   return [
     ...fixed,
