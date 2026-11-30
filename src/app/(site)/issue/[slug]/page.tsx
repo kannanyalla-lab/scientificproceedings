@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Authors from "@/components/Authors";
 import { getCurrentIssue, getIssueArticles, getIssueBySlug, getScramble, getSpotters, listPharmaUpdates } from "@/lib/queries";
-import { articlePdfHref, byline, issueLabel, pagesOf } from "@/lib/format";
+import { articlePdfHref, byline, issueLabel, matchHighlight, pagesOf } from "@/lib/format";
 
 export async function generateMetadata({ params }: PageProps<"/issue/[slug]">): Promise<Metadata> {
   const issue = await getIssueBySlug((await params).slug);
@@ -48,7 +48,12 @@ export default async function IssuePage({ params }: PageProps<"/issue/[slug]">) 
           {issue.highlights.length ? (
             <div className="side-box">
               <h3>Issue highlights</h3>
-              <ul className="highlights">{issue.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+              <ul className="highlights">
+                {issue.highlights.map((h) => {
+                  const art = matchHighlight(h, articles);
+                  return <li key={h}>{art ? <Link href={`/article/${art.slug}`}>{h}</Link> : h}</li>;
+                })}
+              </ul>
             </div>
           ) : null}
           <div className="side-box">

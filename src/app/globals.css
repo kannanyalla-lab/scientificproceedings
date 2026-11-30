@@ -176,13 +176,14 @@ sup { font-size: .68em; color: var(--muted); margin-left: 1px; }
 
 /* ---------- Issue page ---------- */
 .issue-layout { display: grid; grid-template-columns: 260px 1fr; gap: 40px; padding-top: 36px; padding-bottom: 60px; }
-.issue-aside { align-self: start; }
+/* Sticks while the contents scroll; if taller than the window it scrolls on its own. */
+.issue-aside { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; scrollbar-width: thin; padding-right: 4px; }
 .issue-aside img { border-radius: 8px; box-shadow: var(--shadow); margin-bottom: 16px; }
 .issue-aside nav a { display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 6px; color: var(--ink-soft); font-size: .92rem; }
 .issue-aside nav a:hover { background: var(--brand-tint); text-decoration: none; }
 .issue-group { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 24px; margin-bottom: 24px; scroll-margin-top: 20px; }
 .issue-group > h2 { font-size: 1.3rem; padding: 16px 0 8px; margin: 0; border-bottom: 2px solid var(--brand); display: inline-block; }
-@media (max-width: 860px) { .issue-layout { grid-template-columns: 1fr; } .issue-aside { position: static; display: grid; grid-template-columns: 120px 1fr; gap: 16px; } }
+@media (max-width: 860px) { .issue-layout { grid-template-columns: 1fr; } .issue-aside { position: static; max-height: none; overflow: visible; display: grid; grid-template-columns: 120px 1fr; gap: 16px; } }
 
 /* ---------- Article page ---------- */
 .article-head { background: #fff; border-bottom: 1px solid var(--line); padding: 30px 0; }
@@ -394,6 +395,10 @@ sup { font-size: .68em; color: var(--muted); margin-left: 1px; }
 .issue-aside .side-box { margin-top: 0; }
 .highlights { margin: 0; padding-left: 1.1em; }
 .highlights li { margin-bottom: .45em; }
+.highlights a { color: var(--ink); }
+.highlights a:hover { color: var(--brand); }
+.hero-highlights a { color: inherit; }
+.hero-highlights a:hover { color: #fff; text-decoration: underline; }
 .hero-highlights { margin: 0 0 12px; padding-left: 1.1em; font-size: .9rem; color: #d7e4ec; }
 .hero-highlights li { margin-bottom: .25em; }
 
