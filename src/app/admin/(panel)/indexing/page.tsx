@@ -31,7 +31,7 @@ export default async function IndexingPage({ searchParams }: PageProps<"/admin/i
     { ok: cfg.doiPrefix ? true : "warn", label: "DOI prefix (Crossref)", detail: cfg.doiPrefix || "Needed to give articles DOIs." },
     { ok: cfg.editorInChief ? true : "warn", label: "Editor-in-Chief named", detail: cfg.editorInChief || "Add in Journal settings." },
     { ok: approved === policies.length ? true : "warn", label: "Policy pages approved by the editors", detail: <><Link href="/admin/policies">{approved} of {policies.length} approved</Link>. Drafts are already on the site; please review them.</> },
-    { ok: current?.editorialBoard.length ? true : false, label: "Editorial board published", detail: current?.editorialBoard.length ? <Link href="/editorial-board" target="_blank">View ↗</Link> : "Add the masthead to the current issue." },
+    { ok: current?.editorialBoard.length ? true : false, label: "Editorial Board published", detail: current?.editorialBoard.length ? <Link href="/editorial-board" target="_blank">View ↗</Link> : "Add the masthead to the current issue." },
     { ok: cfg.googleVerification ? true : "warn", label: "Google Search Console verified", detail: cfg.googleVerification ? "Code added" : "Add the verification code in Journal settings after the site is live." },
     { ok: missing((a) => !a.abstract.length) === 0 ? true : "warn", label: "Every article has an abstract", detail: `${missing((a) => !a.abstract.length)} of ${n} missing` },
     { ok: missing((a) => !a.keywords.length) === 0 ? true : "warn", label: "Every article has keywords", detail: `${missing((a) => !a.keywords.length)} of ${n} missing` },

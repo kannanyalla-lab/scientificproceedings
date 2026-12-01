@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Pharma Updates", description: "The l
 
 function Card({ p, issue }: { p: PharmaUpdate; issue: Issue | null }) {
   return (
-    <article className="card">
+    <article className={`card${p.imageUrl ? "" : " card--text"}`}>
       {p.imageUrl ? (
         <Link className="card__img" href={`/pharma-updates/${p.slug}`} tabIndex={-1} aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -18,7 +18,7 @@ function Card({ p, issue }: { p: PharmaUpdate; issue: Issue | null }) {
       <div className="card__body">
         {issue ? <span className="card__meta">{issue.month} {issue.year} · {issueShort(issue)}</span> : null}
         <h3 className="card__title"><Link href={`/pharma-updates/${p.slug}`}>{p.title}</Link></h3>
-        <p className="card__authors">{excerpt(p.summary, 180)}</p>
+        <p className="card__authors">{excerpt(p.summary, p.imageUrl ? 180 : 420)}</p>
         <div className="card__actions"><Link href={`/pharma-updates/${p.slug}`}>Read more</Link></div>
       </div>
     </article>

@@ -65,7 +65,7 @@ Accepted articles are copy-edited and typeset. The corresponding author is sent 
 Reviewers are asked to declare any conflict of interest and to decline if they cannot judge the work impartially. Manuscripts and reviews are confidential and may not be shared or used for any other purpose. Reviewers are guided by the [COPE Ethical Guidelines for Peer Reviewers](https://publicationethics.org/guidance/guideline/ethical-guidelines-peer-reviewers).
 
 ## Editorial and in-house submissions
-Manuscripts authored by an editor or editorial board member are handled by another editor, and the author takes no part in the decision.
+Manuscripts authored by an editor or Editorial Board member are handled by another editor, and the author takes no part in the decision.
 
 ## Editorials and educational features
 Editorials, Pharma Updates, Spotters and Scramble are commissioned by the editors and are reviewed by the editorial team rather than external reviewers.

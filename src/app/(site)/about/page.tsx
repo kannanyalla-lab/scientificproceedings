@@ -66,7 +66,7 @@ export default async function AboutPage() {
         </div>
         {issue?.editorialBoard.length ? (
           <aside id="board" className="board">
-            <h2>Editorial board</h2>
+            <h2>Editorial Board</h2>
             <p className="muted" style={{ fontSize: ".85rem" }}>As printed in {issueLabel(issue)}</p>
             {issue.editorialBoard.map((g) => (
               <div key={g.role} className="board__group">

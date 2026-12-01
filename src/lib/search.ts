@@ -65,7 +65,7 @@ const STATIC_PAGES: { title: string; url: string; meta: string; text: string }[]
   { title: "Scramble", url: "/scramble", meta: "Page", text: "Scramble medical word puzzle unscramble game" },
   { title: "About the journal", url: "/about", meta: "Page", text: "About the journal aims and scope article types open access licence publisher KIMSHEALTH Trivandrum Kerala" },
   { title: "Guidelines for authors", url: "/about#guidelines", meta: "About", text: "Author guidelines instructions for authors abstract keywords affiliations corresponding author references Vancouver figures ethics consent conflicts of interest funding" },
-  { title: "Editorial board", url: "/about#board", meta: "About", text: "Editorial board editors chief editor associate editors" },
+  { title: "Editorial Board", url: "/about#board", meta: "About", text: "Editorial Board editors chief editor associate editors" },
   { title: "Contact the editorial office", url: "/about#contact", meta: "About", text: "Contact address email kimsproceedings@kimsglobal.com Anayara Trivandrum 695029 Kerala India phone" },
   { title: "Submit a manuscript", url: "/submit", meta: "Page", text: "Submit a manuscript submission send paper upload author" },
 ];

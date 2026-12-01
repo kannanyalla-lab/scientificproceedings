@@ -23,7 +23,7 @@ export default async function JournalFacts({ current }: { current?: string }) {
       </div>
       <div className="side-box policy-side side-sticky">
         <h3>Journal policies</h3>
-        <Link href="/editorial-board" aria-current={current === "editorial-board" ? "page" : undefined}>Editorial board</Link>
+        <Link href="/editorial-board" aria-current={current === "editorial-board" ? "page" : undefined}>Editorial Board</Link>
         {policies.map((p) => (
           <Link key={p.slug} href={`/policies/${p.slug}`} aria-current={current === p.slug ? "page" : undefined}>{p.title}</Link>
         ))}

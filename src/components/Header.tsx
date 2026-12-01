@@ -10,7 +10,7 @@ const NAV = [
   { href: "/issue/current", label: "Current issue", match: "/issue/" },
   { href: "/issues", label: "Archives" },
   { href: "/about", label: "About" },
-  { href: "/editorial-board", label: "Editorial board" },
+  { href: "/editorial-board", label: "Editorial Board" },
   { href: "/contact", label: "Contact" },
 ];
 

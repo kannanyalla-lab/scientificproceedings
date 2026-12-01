@@ -125,7 +125,7 @@ export default async function IssuePage({ params }: PageProps<"/issue/[slug]">) 
           {scramble.length ? (
             <section id="scramble" className="issue-group">
               <h2>Scramble</h2>
-              <p className="feature-blurb">Unscramble {scramble.length} medical terms across different specialties using the clues provided.</p>
+              <p className="feature-blurb">Unscramble the letters and reveal the correct medical term using the clues provided.</p>
               {issue.scrambleContributors ? <p className="feature-by">By {byline(issue.scrambleContributors)}</p> : null}
               <p className="feature-go"><Link href={`/scramble?issue=${issue.slug}`}>Play now →</Link></p>
             </section>
