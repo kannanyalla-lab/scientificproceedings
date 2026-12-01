@@ -107,7 +107,7 @@ async function Review({ id, published, publishedSlug, justPublished, warnings }:
           </p>
           {issue.highlights?.length ? <><strong style={{ fontSize: ".9rem" }}>Issue highlights</strong><ul style={{ marginTop: 4 }}>{issue.highlights.map((h) => <li key={h}>{h}</li>)}</ul></> : null}
           {issue.editorialBoard?.length ? (
-            <details><summary style={{ cursor: "pointer" }}><strong style={{ fontSize: ".9rem" }}>Editorial board</strong></summary>
+            <details><summary style={{ cursor: "pointer" }}><strong style={{ fontSize: ".9rem" }}>Editorial Board</strong></summary>
               {issue.editorialBoard.map((g) => <p key={g.role} style={{ fontSize: ".88rem" }}><strong>{g.role}:</strong> {g.members.map((m) => m.name + (m.title ? ` (${m.title})` : "")).join("; ")}</p>)}
             </details>
           ) : null}

@@ -200,7 +200,7 @@ export default async function HomePage() {
                   <dt>Licence</dt><dd><a href={licenceOf(cfg).url} target="_blank" rel="license noopener">{licenceOf(cfg).short}</a></dd>
                   <dt>Publisher</dt><dd>{cfg.publisher}, {cfg.country}</dd>
                 </dl>
-                <p className="side-more"><Link href="/about">About the journal →</Link> · <Link href="/editorial-board">Editorial board →</Link></p>
+                <p className="side-more"><Link href="/about">About the journal →</Link> · <Link href="/editorial-board">Editorial Board →</Link></p>
               </div>
 
               <form className="side-box home-search" action="/search" role="search">
@@ -263,14 +263,16 @@ export default async function HomePage() {
           <p className="beyond__blurb">The latest in medicines, treatment guidelines, and safety alerts.</p>
           <div className="pharma-strip">
             {latestPharma.map((p) => (
-              <Link key={p.id} className="pick" href={`/pharma-updates/${p.slug}`}>
-                <span className="pick__img">
-                  {p.imageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
+              <Link key={p.id} className={`pick${p.imageUrl ? "" : " pick--text"}`} href={`/pharma-updates/${p.slug}`}>
+                {p.imageUrl ? (
+                  <span className="pick__img">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img loading="lazy" src={p.imageUrl} alt="" />
-                  ) : <span className="pick__ph" aria-hidden>℞</span>}
-                </span>
+                  </span>
+                ) : <span className="pick__type">Pharma Update</span>}
                 <strong>{p.title}</strong>
+                {!p.imageUrl && p.summary ? <small>{excerpt(p.summary, 150)}</small> : null}
+                {!p.imageUrl ? <span className="pick__more">Read update →</span> : null}
               </Link>
             ))}
           </div>

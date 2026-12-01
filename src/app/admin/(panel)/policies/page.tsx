@@ -26,7 +26,7 @@ export default async function PoliciesAdmin() {
           </tbody>
         </table>
       </div>
-      <p className="muted" style={{ fontSize: ".85rem" }}>The editorial board page uses the masthead of the current issue (Issues → editorial board).</p>
+      <p className="muted" style={{ fontSize: ".85rem" }}>The Editorial Board page uses the masthead of the current issue (Issues → Editorial Board).</p>
     </>
   );
 }

@@ -45,7 +45,7 @@ export const ENTITIES: Record<string, EntityConfig> = {
       { name: "scrambleContributors", label: "Scramble compiled by", type: "text" },
       { name: "pharmaContributors", label: "Pharma Updates contributors", type: "text" },
       { name: "highlights", label: "Issue highlights (cover)", type: "lines", hint: "One highlight per line, as printed on the cover." },
-      { name: "editorialBoard", label: "Editorial board (masthead)", type: "board", hint: "A heading line for each group, e.g.  ## Associate Editors, then one person per line as  Name | title." },
+      { name: "editorialBoard", label: "Editorial Board (masthead)", type: "board", hint: "A heading line for each group, e.g.  ## Associate Editors, then one person per line as  Name | title." },
       { name: "pdfUrl", label: "Full-issue PDF", type: "file", accept: "application/pdf", hint: "Optional. Without it, the PDF is made from the page images below." },
       { name: "pageImages", label: "Page images of the printed issue", type: "lines", hint: "One image address per line, in page order (cover first)." },
       { name: "pageOffset", label: "Page offset", type: "number", half: true, hint: "Printed page 1 is image number 1 + this offset." },

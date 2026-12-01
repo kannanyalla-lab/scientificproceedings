@@ -17,7 +17,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
       {sp.discarded ? <div className="alert alert--ok" style={{ marginBottom: 16 }}>The import was deleted.</div> : null}
 
       <div className="panel">
-        <p style={{ marginTop: 0 }}>Upload the PDF of a new edition and the website reads it for you: the cover, editorial board and issue highlights, every article (title, authors, departments, abstract, full text, figures, tables, references and page numbers), Pharma Updates, Radiology and Dermatology Spotters, and the Scramble. You then check the result and publish it with one click.</p>
+        <p style={{ marginTop: 0 }}>Upload the PDF of a new edition and the website reads it for you: the cover, Editorial Board and issue highlights, every article (title, authors, departments, abstract, full text, figures, tables, references and page numbers), Pharma Updates, Radiology and Dermatology Spotters, and the Scramble. You then check the result and publish it with one click.</p>
         <ol className="steps">
           <li>Upload the PDF below. Reading takes about 5 to 15 minutes; keep the website window open meanwhile.</li>
           <li>Check the extracted edition on the review page.</li>

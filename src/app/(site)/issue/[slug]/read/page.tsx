@@ -6,7 +6,7 @@ import { issueLabel } from "@/lib/format";
 
 export async function generateMetadata({ params }: PageProps<"/issue/[slug]/read">): Promise<Metadata> {
   const issue = await getIssueBySlug((await params).slug);
-  return { title: issue ? `Read the printed issue · ${issue.month} ${issue.year}` : "Issue not found" };
+  return { title: issue ? `Print issue · ${issue.month} ${issue.year}` : "Issue not found" };
 }
 
 /** The printed issue page by page, as it appears in the flipbook. */
@@ -25,12 +25,12 @@ export default async function ReadIssuePage({ params }: PageProps<"/issue/[slug]
     <>
       <div className="page-head">
         <div className="container">
-          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>|</span><Link href={`/issue/${issue.slug}`}>{issue.month} {issue.year}</Link><span aria-hidden>|</span><span>Printed issue</span></div>
-          <h1>Printed issue</h1>
+          <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>|</span><Link href={`/issue/${issue.slug}`}>{issue.month} {issue.year}</Link><span aria-hidden>|</span><span>Print issue</span></div>
+          <h1>Print issue</h1>
           <p>{issueLabel(issue)} · {issue.pageImages.length} pages</p>
           <div className="article-actions">
-            <a className="btn btn--primary" href={`/issue/${issue.slug}/pdf?download`}>Download full issue (PDF)</a>
-            <a className="btn btn--ghost" href={`/issue/${issue.slug}/pdf`} target="_blank" rel="noopener">Open PDF</a>
+            <a className="btn btn--primary" href={`/issue/${issue.slug}/pdf`} target="_blank" rel="noopener">View print issue</a>
+            <a className="btn btn--ghost" href={`/issue/${issue.slug}/pdf?download`}>Download PDF</a>
             <Link className="btn btn--ghost" href={`/issue/${issue.slug}`}>Table of contents</Link>
           </div>
         </div>
