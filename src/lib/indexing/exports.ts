@@ -196,7 +196,7 @@ export function rssXml(rows: { article: Article; issue: Issue | null }[], cfg: J
 <atom:link href="${xml(site)}/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Latest articles published in ${xml(cfg.title)}</description>
 <language>${xml(cfg.language)}</language>
-<copyright>${xml(licenceInfo(cfg).label)}</copyright>
+<copyright>${xml(licenceInfo(cfg).cc ? licenceInfo(cfg).statement : `Articles ${licenceInfo(cfg).short}. ${licenceInfo(cfg).statement}`)}</copyright>
 <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${items.join("\n")}
 </channel>

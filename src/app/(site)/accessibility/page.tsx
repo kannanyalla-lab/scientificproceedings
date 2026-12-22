@@ -48,11 +48,6 @@ export default function AccessibilityPage() {
             <li>Text colours meet the WCAG 2.1 AA contrast level.</li>
             <li>If your device is set to reduce motion, the site turns its animations off.</li>
           </ul>
-
-          <h2>Need something else?</h2>
-          <p>
-            If any part of the site is hard to use, or you need an article in another format, please <Link href="/contact">contact the editorial office</Link> and we will help.
-          </p>
         </div>
       </div></div>
     </>

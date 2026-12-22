@@ -9,7 +9,7 @@ const serif = Source_Serif_4({ variable: "--font-serif", subsets: ["latin"] });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `${JOURNAL} | ${TAGLINE}`, template: `%s | ${JOURNAL}` },
-  description: `${JOURNAL} is the peer-reviewed clinical and scientific research journal of KIMSHEALTH, publishing original research, case reports, reviews and clinical updates.`,
+  description: `${JOURNAL} is the clinical and scientific research journal of KIMSHEALTH, publishing original research, case reports, reviews and clinical updates.`,
   icons: { icon: LOGO_URL },
   openGraph: { siteName: JOURNAL, type: "website" },
 };

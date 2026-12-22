@@ -11,7 +11,7 @@ export default function SubmitPage() {
         <div className="container">
           <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>|</span><span>Submit a manuscript</span></div>
           <h1>Submit a manuscript</h1>
-          <p>Send your manuscript to the editorial office. Please read the <Link href="/about#guidelines">author guidelines</Link> first. We&apos;ll confirm receipt by email.</p>
+          <p>Send your manuscript to the editorial office. Please read the <Link href="/policies/author-guidelines">author guidelines</Link> first. We&apos;ll confirm receipt by email.</p>
         </div>
       </div>
       <div className="container section" style={{ maxWidth: 820 }}>

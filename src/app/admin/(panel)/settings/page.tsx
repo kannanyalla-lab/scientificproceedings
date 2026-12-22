@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CONFIG_FIELDS, getJournalConfig, LICENCES } from "@/lib/journal-config";
+import { CONFIG_FIELDS, getJournalConfig, LICENCES, NO_LICENCE } from "@/lib/journal-config";
 import { saveJournalSettings } from "../../indexing-actions";
 
 export default async function SettingsPage({ searchParams }: PageProps<"/admin/settings">) {
@@ -36,6 +36,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/admin/s
                       <label htmlFor={f.name}>{f.label}</label>
                       {f.type === "select" ? (
                         <select id={f.name} name={f.name} defaultValue={cfg[f.name]}>
+                          <option value={NO_LICENCE}>None adopted yet (the journal&apos;s own terms apply)</option>
                           {Object.entries(LICENCES).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
                         </select>
                       ) : f.type === "textarea" ? (

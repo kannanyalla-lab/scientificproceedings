@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "**" }],
   },
+  // Pages replaced by sections of the author guidelines (December 2026).
+  async redirects() {
+    return [
+      { source: "/policies/peer-review", destination: "/policies/author-guidelines#section-3", permanent: false },
+      { source: "/policies/open-access", destination: "/policies/author-guidelines#section-14", permanent: false },
+    ];
+  },
   experimental: {
     serverActions: { bodySizeLimit: "25mb" },
   },

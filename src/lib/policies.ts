@@ -4,6 +4,8 @@
 // Text uses a light markup (see renderPolicy) and {{placeholders}} that are
 // filled from Journal settings (see fillPolicy in journal-config.ts).
 
+import { AUTHOR_GUIDELINES } from "./author-guidelines";
+
 export type PolicyDef = {
   slug: string;
   title: string;
@@ -18,60 +20,9 @@ export const DEFAULT_POLICIES: PolicyDef[] = [
   {
     slug: "author-guidelines",
     title: "Author guidelines",
-    summary: "How to prepare and submit a manuscript.",
-    checks: ["Word limits and the number of figures, tables and references for each article type", "How manuscripts are submitted (website form, email or both)"],
-    body: `{{journal}} welcomes original work from clinicians, nurses, pharmacists, allied health professionals and researchers. Manuscripts are considered on the understanding that they have not been published before and are not under consideration elsewhere.
-
-## Article types
-- **Original Research**: prospective and retrospective studies, clinical trials, audits and quality-improvement projects.
-- **Case Reports** and **Case Series**: unusual presentations, diagnostic challenges and novel management.
-- **Review Articles** and **Clinical Reviews**: evidence-based overviews of a clinical topic.
-- **Images in Medicine**, **Short Communications**, **Editorials** and **Letters to the Editor**.
-
-## Preparing the manuscript
-Manuscripts should follow the ICMJE [Recommendations for the Conduct, Reporting, Editing and Publication of Scholarly Work in Medical Journals](https://www.icmje.org/recommendations/).
-- **Title page**: title, the full name and affiliation of every author, and one corresponding author with postal address and email. Authors are encouraged to give their ORCID iD.
-- **Abstract**: structured for original research (Background, Methods, Results, Conclusion); unstructured for case reports and reviews.
-- **Keywords**: three to seven, preferably from MeSH.
-- **Main text**: original research should have Introduction, Methods, Results, Discussion and Conclusion. Case reports should have Introduction, Case presentation, Discussion and Conclusion.
-- **Reporting guidelines**: follow the relevant [EQUATOR Network](https://www.equator-network.org/) checklist, for example CONSORT for trials, STROBE for observational studies, CARE for case reports and PRISMA for systematic reviews.
-- **References**: numbered in the order they are cited, in Vancouver style, with a DOI or PMID wherever one exists.
-- **Figures and tables**: numbered, with captions, and cited in the text. Figures as high-resolution JPG or PNG. Remove anything that could identify a patient.
-
-## Declarations
-Every manuscript must include statements on ethics committee approval, informed consent, conflicts of interest, funding and author contributions. See the [Publication ethics](/policies/publication-ethics) policy.
-
-## Submission
-Submit through the [manuscript submission form](/submit) or by email to {{email}}. The corresponding author receives an acknowledgement and is kept informed during review.
-
-## After acceptance
-Accepted articles are copy-edited and typeset. The corresponding author is sent proofs to check before publication. Articles are published under the {{licence}}. See [Open access and licensing](/policies/open-access).`,
-  },
-  {
-    slug: "peer-review",
-    title: "Peer review policy",
-    summary: "How manuscripts are assessed and decided.",
-    checks: ["Single-blind or double-blind review", "How many reviewers each manuscript gets", "Typical time to first decision"],
-    body: `All research articles, case reports and reviews published in {{journal}} are peer reviewed.
-
-## Process
-1. **Initial check**: the editorial office checks each submission for scope, completeness, adherence to the author guidelines and similarity with published work.
-2. **Editorial assessment**: the Editor-in-Chief or a handling editor decides whether the manuscript is sent for review. Manuscripts that are out of scope or not of sufficient quality may be declined without review.
-3. **Peer review**: the manuscript is sent to at least two independent reviewers with expertise in the subject. Review is double-blind: reviewers do not know the identity of the authors, and authors do not know the identity of the reviewers.
-4. **Decision**: based on the reviews, the editor accepts, requests minor or major revision, or rejects the manuscript. Revised manuscripts may be sent back to the reviewers.
-5. **Final decision**: the Editor-in-Chief makes the final decision on publication.
-
-## Reviewers
-Reviewers are asked to declare any conflict of interest and to decline if they cannot judge the work impartially. Manuscripts and reviews are confidential and may not be shared or used for any other purpose. Reviewers are guided by the [COPE Ethical Guidelines for Peer Reviewers](https://publicationethics.org/guidance/guideline/ethical-guidelines-peer-reviewers).
-
-## Editorial and in-house submissions
-Manuscripts authored by an editor or Editorial Board member are handled by another editor, and the author takes no part in the decision.
-
-## Editorials and educational features
-Editorials, Pharma Updates, Spotters and Scramble are commissioned by the editors and are reviewed by the editorial team rather than external reviewers.
-
-## Appeals
-Authors may appeal a decision by writing to {{email}} with a reasoned case. Appeals are considered by an editor who was not involved in the original decision.`,
+    summary: "How to prepare and submit a manuscript, and how the journal assesses and publishes it.",
+    checks: ["Keep the section numbers: the links at the bottom of every page open these sections by number", "Update sections 1, 3 and 13 when the external peer-review framework starts", "Update section 14 when a Creative Commons licence is adopted, and choose the same licence in Journal settings"],
+    body: AUTHOR_GUIDELINES,
   },
   {
     slug: "publication-ethics",
@@ -108,28 +59,6 @@ Errors found after publication are corrected by a published correction linked to
 Editorial decisions are independent of any advertising, sponsorship or commercial interest.`,
   },
   {
-    slug: "open-access",
-    title: "Open access and licensing",
-    summary: "Free access, the licence for reuse, copyright and author fees.",
-    checks: ["The licence chosen in Journal settings", "Who keeps copyright", "The author fees statement"],
-    body: `{{journal}} is an open access journal. All articles are free to read, download, print and share immediately on publication, without registration or subscription, in line with the [Budapest Open Access Initiative](https://www.budapestopenaccessinitiative.org/) definition of open access.
-
-## Licence
-Articles are published under the [{{licence}}]({{licenceUrl}}). Readers may copy and redistribute the material in any medium or format, and adapt it, within the terms of the licence, provided the original work is properly cited.
-
-## Copyright
-Copyright of each article is held by {{copyright}}. Authors grant the journal the right to publish the article first, and to include it in indexing services and archives.
-
-## Author fees
-{{fees}}
-
-## Self-archiving
-Authors may deposit the published version of their article in an institutional or subject repository, or on a personal website, with a link to the article on this site.
-
-## Machine-readable metadata
-Article metadata is available to indexing services and the public through an [OAI-PMH interface](/oai?verb=Identify), an [RSS feed](/feed.xml) and per-article JATS XML, RIS and BibTeX downloads.`,
-  },
-  {
     slug: "archiving",
     title: "Archiving and preservation",
     summary: "How published content is preserved.",
@@ -139,7 +68,7 @@ Article metadata is available to indexing services and the public through an [OA
 - Every published issue is kept as printed copies by {{publisher}} and is available on this website as full text and as page images of the printed issue.
 - The website and its database are backed up regularly.
 - Article metadata is openly available through the journal's [OAI-PMH interface](/oai?verb=Identify) so that libraries and aggregators can harvest it.
-- Authors may also deposit their published articles in institutional and subject repositories (see [Open access and licensing](/policies/open-access)).
+- Authors may also deposit their published articles in institutional and subject repositories (see [Copyright and open access policy](/policies/author-guidelines#section-14)).
 
 The journal intends to join a recognised digital preservation service, such as CLOCKSS, Portico or the PKP Preservation Network, and will list it here once it has.`,
   },
@@ -147,55 +76,36 @@ The journal intends to join a recognised digital preservation service, such as C
     slug: "publisher",
     title: "Publisher",
     summary: "Who publishes the journal.",
-    checks: ["The publisher's name, address and description", "Who owns the journal and who funds it"],
-    body: `{{journal}} is published {{frequency}} by {{publisher}}.
-
-## About the publisher
-{{publisher}} is a healthcare group based in Trivandrum, Kerala, India. The journal is the group's clinical and scientific research publication and gives its doctors, nurses, pharmacists and scientists a place to share their work.
-
-## Ownership and funding
-The journal is owned and fully funded by {{publisher}}. {{fees}} The journal carries no advertising.
-
-## Address
-{{address}}
-
-Email: {{email}}`,
+    checks: ["The publisher's name and address"],
+    body: `KIMSHEALTH Scientific Proceedings is published by Dr. M.I. Sahadulla, Chairman and Managing Director, KIMSHEALTH, Post Box #1, Anayara P.O., Trivandrum 695 029.`,
   },
   {
     slug: "publishing-operations",
     title: "Publishing operations",
-    summary: "How an article moves from submission to publication.",
-    checks: ["The issue months and when each issue goes online", "Who copy-edits and typesets the journal"],
-    body: `{{journal}} is published {{frequency}}. Each issue appears in print and on this website at the same time.
+    summary: "The people who produce the journal.",
+    checks: ["The names and titles (this list is also shown beside the Publisher page)"],
+    body: `- **Jessy Ajith**, General Manager - CMD Office
+- **Dr. Aashik Shamas**, Coordinator - Submissions & Publications
+- **Mohamed Hilal S.**, Manager - Submissions & Publications
+- **Ashok Kumar S.**, Assistant General Manager, Audiovisual & Event Management
 
-## From submission to publication
-1. **Submission**: manuscripts are received through the [submission form](/submit) or by email to {{email}}.
-2. **Review**: each manuscript is checked by the editorial office and peer reviewed (see the [peer review policy](/policies/peer-review)).
-3. **Acceptance**: accepted manuscripts are scheduled for an issue.
-4. **Production**: articles are copy-edited, typeset and laid out for print. The corresponding author is sent proofs to check.
-5. **Publication**: the issue is printed and every article is published on this website with its full text, a PDF and the page images of the printed issue.
-
-## Corrections
-Corrections and retractions are handled as described in the [publication ethics](/policies/publication-ethics) policy.
-
-## Indexing and metadata
-Article metadata is shared with indexing services through the journal's [OAI-PMH interface](/oai?verb=Identify) and [RSS feed](/feed.xml).`,
+## Design and layout
+Audio-Visual Department, KIMSHEALTH, Trivandrum`,
   },
   {
     slug: "note-on-style",
     title: "A note on style",
-    summary: "House style for spelling, numbers, abbreviations and references.",
-    checks: ["British or American spelling", "Any house rules the editors apply when copy-editing"],
-    body: `These are the style points the editors apply when preparing articles for publication. Following them makes review and copy-editing quicker.
+    summary: "House style for spelling, numbers, abbreviations, and references.",
+    checks: ["Any house rules the editors apply when copy-editing"],
+    body: `These are the style rules the editors apply when preparing articles for publication. Following them makes review and copy-editing quicker.
 
 ## Language
 - Write in clear, plain English. Prefer short sentences and the active voice.
-- Use British spelling consistently (for example, *haemoglobin*, *paediatric*, *oesophagus*).
+- Use American spelling consistently (for example, *hemoglobin*, *pediatric*, *esophagus*).
 
 ## Numbers and units
 - Use SI units. Give drug doses in mg, mcg or units, never with abbreviations that can be misread.
 - Spell out numbers from one to nine, except with units (5 mg, 3 days) and in tables.
-- Give percentages with the number they are based on, for example 12 of 40 (30%).
 
 ## Abbreviations
 - Spell out every abbreviation at first use, followed by the abbreviation in brackets.
@@ -205,12 +115,25 @@ Article metadata is shared with indexing services through the journal's [OAI-PMH
 - Use generic (non-proprietary) names. A brand name may follow in brackets when it matters.
 
 ## Figures and tables
-- Number figures and tables in the order they are cited, and give each a caption that makes sense on its own.
+- Number figures and tables in the order they are cited and give each a caption that makes sense on its own.
+- Indicate the preferred placement of each figure within the manuscript.
 - Remove anything that could identify a patient.
 
 ## References
-- Number references in the order they are cited and use Vancouver style.
-- Give a DOI or PMID wherever one exists.
+- Use Vancouver style.
+- All references are cited using superscript Arabic numerals.
+- References are numbered in the order of first appearance.
+- Repeated citations reuse the same reference number.
+- Reference list is numbered and ordered sequentially.
+- Author names are usually formatted as Surname Initials.
+- No more than six authors listed; et al. used for seven or more.
+- Titles are written in sentence case.
+- Journal titles use standard NLM abbreviations.
+- Journal references include year, volume, issue, and full page range.
+- Page numbers are written in full (eg. 401-672) or as follows: 401–17
+- DOIs are included and correctly formatted.
+- Web references include cited dates.
+- Check all references are accurate and complete before submitting.
 
 See the full [author guidelines](/policies/author-guidelines).`,
   },
@@ -249,21 +172,31 @@ function inlineMd(s: string) {
   return out;
 }
 
-/** Turns policy markup into HTML: ## heading, ### subheading, - bullets, 1. numbered, **bold**, *italic*, [text](link). */
+/** Turns policy markup into HTML: ## heading, ### subheading, #### minor heading, - bullets, 1. numbered, **bold**, *italic*, [text](link). */
 export function renderPolicy(md: string) {
   const lines = md.replace(/\r\n/g, "\n").split("\n");
   const out: string[] = [];
   let para: string[] = [];
+  const used = new Set<string>();
+  // "7.1 Case reports" gets the id section-7-1, so links to a numbered section
+  // keep working when its heading is reworded; other headings use their text.
+  const headingId = (t: string) => {
+    const num = t.match(/^(\d+(?:\.\d+)*)\.?\s/);
+    const base = num ? `section-${num[1].replace(/\./g, "-")}` : t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    let id = base;
+    for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+    used.add(id);
+    return id;
+  };
   const flush = () => { if (para.length) { out.push(`<p>${inlineMd(para.join(" "))}</p>`); para = []; } };
   for (let i = 0; i < lines.length; i++) {
     const ln = lines[i].trim();
     if (!ln) { flush(); continue; }
     let m: RegExpMatchArray | null;
-    if ((m = ln.match(/^(#{2,3})\s+(.+)$/))) {
+    if ((m = ln.match(/^(#{2,4})\s+(.+)$/))) {
       flush();
-      const tag = m[1].length === 2 ? "h2" : "h3";
-      const id = m[2].toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      out.push(`<${tag} id="${id}">${inlineMd(m[2])}</${tag}>`);
+      const tag = `h${m[1].length}`;
+      out.push(`<${tag} id="${headingId(m[2])}">${inlineMd(m[2])}</${tag}>`);
     } else if (/^[-*]\s+/.test(ln) || /^\d+[.)]\s+/.test(ln)) {
       flush();
       const ordered = /^\d/.test(ln);

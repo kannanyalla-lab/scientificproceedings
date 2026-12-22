@@ -93,7 +93,7 @@ The site produces everything indexing services read, automatically from the arti
 Journal-wide details (ISSN, DOI prefix and pattern, licence, publisher, public web address, Search Console codes) are set in
 Editor panel > **Journal settings** and kept in the `site_settings` table. The policy pages indexers look for
 (`/policies/*`, `/editorial-board`, `/contact`) start as templates in `src/lib/policies.ts`; editors review, edit and
-approve them in Editor panel > **Policy pages**. Editor panel > **Indexing** shows a readiness checklist.
+approve them in Editor panel > **Policy pages**. While no Creative Commons licence is chosen in Journal settings, pages and metadata state the journal's own reuse terms (author guidelines, section 14). Editor panel > **Indexing** shows a readiness checklist.
 
 Code: `src/lib/journal-config.ts`, `src/lib/policies.ts`, `src/lib/indexing/`, `src/components/ScholarlyMeta.tsx`, `src/app/oai/route.ts`.
 

@@ -19,7 +19,7 @@ export default async function HomePage() {
     issue ? listPharmaUpdates(issue.id) : Promise.resolve([]),
   ]);
   // Newest first: this issue's updates, then the rest.
-  const latestPharma = [...issuePharma, ...pharma.filter((p) => !issuePharma.some((q) => q.id === p.id))].slice(0, 4);
+  const latestPharma = [...issuePharma, ...pharma.filter((p) => !issuePharma.some((q) => q.id === p.id))].slice(0, 3);
 
   const [popular, spots, scramble] = await Promise.all([
     mostRead(5),
@@ -49,7 +49,7 @@ export default async function HomePage() {
     url: baseUrl(cfg) + "/",
     publisher: { "@type": "Organization", name: cfg.publisher, address: cfg.publisherAddress, email: cfg.contactEmail },
     inLanguage: cfg.language,
-    license: licenceOf(cfg).url,
+    license: licenceOf(cfg)?.url,
     isAccessibleForFree: true,
     publishingPrinciples: `${baseUrl(cfg)}/policies/publication-ethics`,
     hasPart: issue ? { "@type": "PublicationIssue", issueNumber: issue.number, url: `${baseUrl(cfg)}/issue/${issue.slug}` } : undefined,
@@ -73,7 +73,7 @@ export default async function HomePage() {
               </p>
             ) : null}
             <div className="hero__actions">
-              <Link className="btn btn--light" href="/issue/current">Read the current issue</Link>
+              <Link className="btn btn--primary" href="/issue/current">Read the current issue</Link>
             </div>
           </div>
           {issue ? (
@@ -93,7 +93,7 @@ export default async function HomePage() {
                       return <li key={h}>{art ? <Link href={`/article/${art.slug}`}>{h}</Link> : h}</li>;
                     })}
                   </ul>
-                ) : issue.description ? <p style={{ fontSize: ".92rem", color: "#c6d6e2" }}>{excerpt(issue.description, 140)}</p> : null}
+                ) : issue.description ? <p style={{ fontSize: ".92rem" }}>{excerpt(issue.description, 140)}</p> : null}
                 <p className="cover-card__links">
                   <Link href={`/issue/${issue.slug}`}>Table of contents</Link>
                   {issue.pageImages.length ? <Link href={`/issue/${issue.slug}/read`}>Print issue</Link> : null}
@@ -162,7 +162,6 @@ export default async function HomePage() {
                     <div key={type} className="home-toc__group">
                       <h3>
                         <Link href={`/issue/${issue.slug}#${anchorId(type)}`}>{typePlural(type)}</Link>
-                        <span>{list.length}</span>
                       </h3>
                       <ul>
                         {list.map((a) => {
@@ -196,9 +195,7 @@ export default async function HomePage() {
                   {cfg.issnPrint ? <><dt>ISSN</dt><dd>{cfg.issnPrint}</dd></> : null}
                   {cfg.issnOnline ? <><dt>e-ISSN</dt><dd>{cfg.issnOnline}</dd></> : null}
                   <dt>Access</dt><dd>Free, open access</dd>
-                  <dt>Review</dt><dd><Link href="/policies/peer-review">Peer reviewed</Link></dd>
-                  <dt>Licence</dt><dd><a href={licenceOf(cfg).url} target="_blank" rel="license noopener">{licenceOf(cfg).short}</a></dd>
-                  <dt>Publisher</dt><dd>{cfg.publisher}, {cfg.country}</dd>
+                  <dt>Published by</dt><dd>{cfg.publisher}, {cfg.country}</dd>
                 </dl>
                 <p className="side-more"><Link href="/about">About the journal →</Link> · <Link href="/editorial-board">Editorial Board →</Link></p>
               </div>
@@ -214,11 +211,11 @@ export default async function HomePage() {
 
               <div className="side-box cta-box">
                 <h3>Call for papers</h3>
-                <p className="cta-box__big">Publish your research with us</p>
                 <p>We welcome original research, case reports, reviews and clinical audits. {cfg.feesStatement}</p>
+                <p>Send your manuscript to the editorial office.</p>
                 <div className="cta-box__actions">
                   <Link className="btn btn--primary btn--sm" href="/submit">Submit a manuscript</Link>
-                  <Link href="/policies/author-guidelines">Author guidelines →</Link>
+                  <Link href="/policies/author-guidelines">Complete author guidelines →</Link>
                 </div>
               </div>
 
@@ -255,58 +252,42 @@ export default async function HomePage() {
       )}
 
       <section className="section section--tint">
-        <div className="container">
-          <div className="section__head">
-            <div><h2><Link href="/pharma-updates">Pharma Updates</Link></h2></div>
-            <Link href="/pharma-updates">All {pharma.length} updates →</Link>
-          </div>
-          <p className="beyond__blurb">The latest in medicines, treatment guidelines, and safety alerts.</p>
-          <div className="pharma-strip">
-            {latestPharma.map((p) => (
-              <Link key={p.id} className={`pick${p.imageUrl ? "" : " pick--text"}`} href={`/pharma-updates/${p.slug}`}>
-                {p.imageUrl ? (
-                  <span className="pick__img">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img loading="lazy" src={p.imageUrl} alt="" />
-                  </span>
-                ) : <span className="pick__type">Pharma Update</span>}
-                <strong>{p.title}</strong>
-                {!p.imageUrl && p.summary ? <small>{excerpt(p.summary, 150)}</small> : null}
-                {!p.imageUrl ? <span className="pick__more">Read update →</span> : null}
-              </Link>
-            ))}
-          </div>
+        <div className="container closing">
+          <article className="tile closing__tile">
+            <h2><Link href="/pharma-updates">Pharma Updates</Link></h2>
+            <p className="beyond__blurb">The latest in medicines, treatment guidelines, and safety alerts.</p>
+            <ul className="closing__list">
+              {latestPharma.map((p) => <li key={p.id}><Link href={`/pharma-updates/${p.slug}`}>{p.title}</Link></li>)}
+            </ul>
+            <Link className="tile__go" href="/pharma-updates">All Updates →</Link>
+          </article>
 
-          <div className="section__head learning-head">
-            <div><h2>Learning</h2></div>
-          </div>
-          <div className="learning">
-            <Link className="tile learning__tile" href="/radiology-spotters">
-              {spot?.imageUrl ? (
-                <span className="beyond__img">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img loading="lazy" src={spot.imageUrl} alt="" />
+          <article className="tile closing__tile">
+            <h2><Link href="/radiology-spotters">Spotters</Link></h2>
+            <p className="beyond__blurb">A case-based quiz on diagnostic imaging.</p>
+            {spot?.imageUrl ? (
+              <Link className="beyond__img" href="/radiology-spotters" tabIndex={-1} aria-hidden="true">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img loading="lazy" src={spot.imageUrl} alt="" />
+              </Link>
+            ) : null}
+            <Link className="tile__go" href="/radiology-spotters">Take the quiz →</Link>
+          </article>
+
+          <article className="tile closing__tile">
+            <h2><Link href="/scramble">Scramble</Link></h2>
+            <p className="beyond__blurb">Reveal the correct medical term using the clues provided.</p>
+            {scr ? (
+              <span className="beyond__scr" aria-hidden>
+                <span className="beyond__letters">
+                  {scr.scrambled.toUpperCase().split(/\s+/).map((w, j) => (
+                    <span key={j}>{w.split("").map((ch, k) => <b key={k}>{ch}</b>)}</span>
+                  ))}
                 </span>
-              ) : null}
-              <h3>Spotters</h3>
-              <p className="beyond__blurb">A case-based quiz on diagnostic imaging.</p>
-              <span className="tile__go">Take the quiz →</span>
-            </Link>
-            <Link className="tile learning__tile" href="/scramble">
-              {scr ? (
-                <span className="beyond__scr" aria-hidden>
-                  <span className="beyond__letters">
-                    {scr.scrambled.toUpperCase().split(/\s+/).map((w, j) => (
-                      <span key={j}>{w.split("").map((ch, k) => <b key={k}>{ch}</b>)}</span>
-                    ))}
-                  </span>
-                </span>
-              ) : null}
-              <h3>Scramble</h3>
-              <p className="beyond__blurb">Reveal the correct medical term using the clues provided.</p>
-              <span className="tile__go">Play now →</span>
-            </Link>
-          </div>
+              </span>
+            ) : null}
+            <Link className="tile__go" href="/scramble">Play now →</Link>
+          </article>
         </div>
       </section>
     </>
