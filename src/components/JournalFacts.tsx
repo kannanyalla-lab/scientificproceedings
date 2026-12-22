@@ -1,12 +1,21 @@
 import Link from "next/link";
-import { getJournalConfig, getPolicies, licenceOf } from "@/lib/journal-config";
+import { fillPolicy, getJournalConfig, getPolicies, licenceOf } from "@/lib/journal-config";
+import { renderPolicy } from "@/lib/policies";
 
 /** Side panel on the about and policy pages: key journal facts and the list of policies. */
 export default async function JournalFacts({ current }: { current?: string }) {
   const [cfg, policies] = await Promise.all([getJournalConfig(), getPolicies()]);
   const lic = licenceOf(cfg);
+  // The publisher page also names the people who produce the journal.
+  const team = current === "publisher" ? policies.find((p) => p.slug === "publishing-operations") : undefined;
   return (
     <aside className="facts-side">
+      {team ? (
+        <div className="side-box team-box">
+          <h3>{team.title}</h3>
+          <div dangerouslySetInnerHTML={{ __html: renderPolicy(fillPolicy(team.body, cfg)) }} />
+        </div>
+      ) : null}
       <div className="side-box">
         <h3>Journal information</h3>
         <dl className="journal-facts">
@@ -16,8 +25,7 @@ export default async function JournalFacts({ current }: { current?: string }) {
           {cfg.issnOnline ? <><dt>e-ISSN</dt><dd>{cfg.issnOnline}</dd></> : null}
           <dt>Frequency</dt><dd>{cfg.frequency}</dd>
           <dt>Access</dt><dd>Open access</dd>
-          <dt>Licence</dt><dd><a href={lic.url} target="_blank" rel="license noopener">{lic.short}</a></dd>
-          <dt>Review</dt><dd><Link href="/policies/peer-review">Peer reviewed</Link></dd>
+          {lic ? <><dt>Licence</dt><dd><a href={lic.url} target="_blank" rel="license noopener">{lic.short}</a></dd></> : null}
           <dt>Contact</dt><dd><a href={`mailto:${cfg.contactEmail}`}>{cfg.contactEmail}</a></dd>
         </dl>
       </div>

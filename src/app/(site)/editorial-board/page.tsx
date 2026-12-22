@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JournalFacts from "@/components/JournalFacts";
+import { editorsOnly } from "@/lib/board";
 import { getCurrentIssue } from "@/lib/queries";
 import { issueLabel } from "@/lib/format";
 import { getJournalConfig } from "@/lib/journal-config";
@@ -9,7 +10,7 @@ export const metadata: Metadata = { title: "Editorial Board", alternates: { cano
 
 export default async function EditorialBoardPage() {
   const [issue, cfg] = await Promise.all([getCurrentIssue(), getJournalConfig()]);
-  const board = issue?.editorialBoard ?? [];
+  const board = editorsOnly(issue?.editorialBoard ?? []);
   return (
     <>
       <div className="page-head">

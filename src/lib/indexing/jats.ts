@@ -189,7 +189,7 @@ export function jatsFront(a: Article, issue: Issue | null, cfg: JournalConfig) {
   if (a.pageStart) L.push(`<fpage>${xml(a.pageStart)}</fpage>`);
   if (a.pageEnd) L.push(`<lpage>${xml(a.pageEnd)}</lpage>`);
   L.push(`<permissions><copyright-statement>© ${issue?.year ?? ""} ${xml(cfg.copyrightHolder)}</copyright-statement>${issue ? `<copyright-year>${issue.year}</copyright-year>` : ""}<copyright-holder>${xml(cfg.copyrightHolder)}</copyright-holder>`
-    + `<license license-type="open-access" xlink:href="${xml(lic.url)}"><ali:license_ref>${xml(lic.url)}</ali:license_ref><license-p>This is an open access article distributed under the terms of the ${xml(lic.label)} licence.</license-p></license></permissions>`);
+    + `<license license-type="open-access" xlink:href="${xml(lic.url)}"><ali:license_ref>${xml(lic.url)}</ali:license_ref><license-p>${xml(lic.statement)}</license-p></license></permissions>`);
   L.push(`<self-uri xlink:href="${xml(articleUrl(cfg, a))}" content-type="html"/>`);
   const pdf = pdfUrl(cfg, a, issue);
   if (pdf) L.push(`<self-uri xlink:href="${xml(pdf)}" content-type="pdf"/>`);

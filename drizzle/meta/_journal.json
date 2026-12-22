@@ -29,6 +29,13 @@
       "when": 1795175512889,
       "tag": "0003_indexing_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797950251972,
+      "tag": "0004_december_policy_texts",
+      "breakpoints": true
     }
   ]
 }

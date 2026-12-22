@@ -4,7 +4,7 @@ import type { Article, Issue } from "@/db/schema";
 import { plain } from "@/lib/importer/markup";
 import { MONTHS } from "@/lib/site";
 import { articlePdfHref } from "@/lib/format";
-import { baseUrl, licenceOf, type JournalConfig } from "@/lib/journal-config";
+import { baseUrl, licenceOf, REUSE_TERMS, TERMS_PATH, type JournalConfig } from "@/lib/journal-config";
 
 export const xml = (s: unknown) =>
   String(s ?? "")
@@ -102,8 +102,11 @@ export function suggestDoi(cfg: JournalConfig, issue: Pick<Issue, "year" | "volu
     .replace("{page}", String(a.pageStart || seq));
 }
 
+/** What metadata and exports say about reuse. `cc` is false while no Creative Commons licence is adopted; the address is then the journal's own terms. */
 export function licenceInfo(cfg: JournalConfig) {
-  return licenceOf(cfg);
+  const lic = licenceOf(cfg);
+  if (lic) return { cc: true, url: lic.url, short: lic.short, statement: `This is an open access article distributed under the terms of the ${lic.label} licence.` };
+  return { cc: false, url: baseUrl(cfg) + TERMS_PATH, short: `© ${cfg.copyrightHolder}`, statement: REUSE_TERMS };
 }
 
 /** ISO 639-2 three-letter code (DOAJ). */

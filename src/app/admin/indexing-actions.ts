@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import { articles, issues } from "@/db/schema";
 import { requireAdmin } from "@/lib/auth";
-import { DEFAULT_CONFIG, getJournalConfig, LICENCES, savePolicy, writeSetting, type JournalConfig } from "@/lib/journal-config";
+import { DEFAULT_CONFIG, getJournalConfig, LICENCES, NO_LICENCE, savePolicy, writeSetting, type JournalConfig } from "@/lib/journal-config";
 import { DEFAULT_POLICIES } from "@/lib/policies";
 import { getIssueArticles } from "@/lib/queries";
 import { planDois } from "@/lib/indexing/exports";
@@ -44,7 +44,7 @@ export async function saveJournalSettings(form: FormData) {
     out.siteUrl = out.siteUrl.replace(/\/+$/, "");
     if (!/^https?:\/\/[^\s/]+/.test(out.siteUrl)) fail("siteUrl", "The public website address must start with https://");
   }
-  if (out.licence && !LICENCES[out.licence]) out.licence = DEFAULT_CONFIG.licence;
+  if (out.licence && out.licence !== NO_LICENCE && !LICENCES[out.licence]) out.licence = DEFAULT_CONFIG.licence;
   for (const k of ["googleVerification", "bingVerification"] as const) {
     // Accept the whole <meta> tag pasted by mistake.
     const m = (out[k] || "").match(/content="([^"]+)"/);

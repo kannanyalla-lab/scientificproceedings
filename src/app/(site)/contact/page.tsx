@@ -18,7 +18,7 @@ export default async function ContactPage() {
         <div className="container">
           <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>|</span><span>Contact</span></div>
           <h1>Contact</h1>
-          <p>Write to the editorial office about submissions, peer review, permissions or corrections.</p>
+          <p>Write to the editorial office about submissions, permissions or corrections.</p>
         </div>
       </div>
       <div className="section"><div className="container about-layout">

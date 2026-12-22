@@ -12,7 +12,7 @@ export default async function PoliciesPage() {
         <div className="container">
           <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>|</span><span>Policies</span></div>
           <h1>Journal policies</h1>
-          <p>How the journal handles submissions, peer review, ethics, open access and the preservation of its content.</p>
+          <p>How the journal handles submissions, editorial assessment, ethics, open access and the preservation of its content.</p>
         </div>
       </div>
       <div className="section"><div className="container">

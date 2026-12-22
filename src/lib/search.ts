@@ -63,10 +63,10 @@ const STATIC_PAGES: { title: string; url: string; meta: string; text: string }[]
   { title: "Pharma Updates", url: "/pharma-updates", meta: "Page", text: "Pharma updates new drugs approvals pharmacology" },
   { title: "Spotters", url: "/radiology-spotters", meta: "Page", text: "Radiology spotters dermatology spotters image quiz cases" },
   { title: "Scramble", url: "/scramble", meta: "Page", text: "Scramble medical word puzzle unscramble game" },
-  { title: "About the journal", url: "/about", meta: "Page", text: "About the journal aims and scope article types open access licence publisher KIMSHEALTH Trivandrum Kerala" },
-  { title: "Guidelines for authors", url: "/about#guidelines", meta: "About", text: "Author guidelines instructions for authors abstract keywords affiliations corresponding author references Vancouver figures ethics consent conflicts of interest funding" },
-  { title: "Editorial Board", url: "/about#board", meta: "About", text: "Editorial Board editors chief editor associate editors" },
-  { title: "Contact the editorial office", url: "/about#contact", meta: "About", text: "Contact address email kimsproceedings@kimsglobal.com Anayara Trivandrum 695029 Kerala India phone" },
+  { title: "About the journal", url: "/about", meta: "Page", text: "About the journal aims and scope open access publisher KIMSHEALTH Aster DM Quality Care Trivandrum Kerala" },
+  { title: "Author guidelines", url: "/policies/author-guidelines", meta: "Page", text: "Author guidelines for authors instructions word limits manuscript categories editorial assessment review process copyright open access AI plagiarism article processing charges for authors abstract keywords affiliations corresponding author references Vancouver figures ethics consent conflicts of interest funding" },
+  { title: "Editorial Board", url: "/editorial-board", meta: "Page", text: "Editorial Board editors chief editor associate editors" },
+  { title: "Contact the editorial office", url: "/contact", meta: "Page", text: "Contact address email kimsproceedings@kimsglobal.com Anayara Trivandrum 695029 Kerala India phone" },
   { title: "Submit a manuscript", url: "/submit", meta: "Page", text: "Submit a manuscript submission send paper upload author" },
 ];
 

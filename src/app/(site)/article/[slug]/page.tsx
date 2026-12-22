@@ -14,7 +14,7 @@ import { getArticleBySlug, getIssueArticles, incrementViews } from "@/lib/querie
 import { anchorId, articlePdfHref, citation, excerpt, issueLabel, pagesOf } from "@/lib/format";
 import { JOURNAL, SITE_URL } from "@/lib/site";
 import ScholarlyMeta from "@/components/ScholarlyMeta";
-import { getJournalConfig, issns } from "@/lib/journal-config";
+import { getJournalConfig, issns, licenceOf, TERMS_PATH, TERMS_TITLE } from "@/lib/journal-config";
 import { abstractPlain, articleUrl, authorRecords, isoMonth, licenceInfo, pdfUrl as absPdfUrl } from "@/lib/indexing/common";
 
 
@@ -56,6 +56,7 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
 
   const cfg = await getJournalConfig();
   const lic = licenceInfo(cfg);
+  const cc = licenceOf(cfg);
   const absText = abstractPlain(a);
   const pdfAbs = absPdfUrl(cfg, a, issue);
   const jsonLd = {
@@ -196,9 +197,9 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
           <div className="side-box licence-box">
             <h3>Open access</h3>
             <p style={{ marginBottom: 8 }}>
-              © {issue?.year ?? ""} {cfg.copyrightHolder}. Published under the <a href={lic.url} target="_blank" rel="license noopener">{lic.label}</a> licence.
+              © {issue?.year ?? ""} {cfg.copyrightHolder}. {cc ? <>Published under the <a href={cc.url} target="_blank" rel="license noopener">{cc.label}</a> licence.</> : lic.statement}
             </p>
-            <Link href="/policies/open-access">Open access and licensing policy</Link>
+            <Link href={TERMS_PATH}>{TERMS_TITLE}</Link>
           </div>
           <div className="side-sticky">
           {headings.length && !abstractOnly ? (

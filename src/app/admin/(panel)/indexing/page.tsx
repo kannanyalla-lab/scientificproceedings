@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { baseUrl, getJournalConfig, getPolicies } from "@/lib/journal-config";
+import { baseUrl, getJournalConfig, licenceOf, getPolicies } from "@/lib/journal-config";
 import { publishedArticles, publishedIssues } from "@/lib/indexing/data";
 import { planDois } from "@/lib/indexing/exports";
 import { issueLabel } from "@/lib/format";
@@ -27,7 +27,7 @@ export default async function IndexingPage({ searchParams }: PageProps<"/admin/i
   const checks: Check[] = [
     { ok: !isLocal, label: "Public website address", detail: isLocal ? "Not set yet. Add the live address in Journal settings once the site is online. Indexers can't reach a site that only runs on this computer." : cfg.siteUrl },
     { ok: !!(cfg.issnPrint || cfg.issnOnline), label: "ISSN", detail: cfg.issnPrint || cfg.issnOnline ? [cfg.issnPrint && `Print ${cfg.issnPrint}`, cfg.issnOnline && `Online ${cfg.issnOnline}`].filter(Boolean).join(" · ") : "Needed by Crossref, DOAJ, Index Copernicus, Scopus and most others." },
-    { ok: true, label: "Open access licence", detail: cfg.licence },
+    { ok: licenceOf(cfg) ? true : "warn", label: "Open access licence", detail: licenceOf(cfg)?.short ?? "No Creative Commons licence adopted yet. DOAJ requires one; choose it in Journal settings once the journal has decided." },
     { ok: cfg.doiPrefix ? true : "warn", label: "DOI prefix (Crossref)", detail: cfg.doiPrefix || "Needed to give articles DOIs." },
     { ok: cfg.editorInChief ? true : "warn", label: "Editor-in-Chief named", detail: cfg.editorInChief || "Add in Journal settings." },
     { ok: approved === policies.length ? true : "warn", label: "Policy pages approved by the editors", detail: <><Link href="/admin/policies">{approved} of {policies.length} approved</Link>. Drafts are already on the site; please review them.</> },

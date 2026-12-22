@@ -30,7 +30,7 @@ export type JournalConfig = {
   doiPrefix: string;
   /** How new DOIs are built: {prefix} {year} {volume} {issue} {seq} {page}. */
   doiPattern: string;
-  /** Licence key from LICENCES. */
+  /** Licence key from LICENCES, or NO_LICENCE while the journal has not adopted one. */
   licence: string;
   copyrightHolder: string;
   /** Statement about author fees (DOAJ asks for one). */
@@ -51,6 +51,13 @@ export const LICENCES: Record<string, { label: string; url: string; short: strin
   "CC BY-NC-ND 4.0": { label: "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)", url: "https://creativecommons.org/licenses/by-nc-nd/4.0/", short: "CC BY-NC-ND 4.0" },
 };
 
+/** No Creative Commons licence adopted: the site states the journal's own reuse terms instead. */
+export const NO_LICENCE = "none";
+/** Where the journal's copyright, access and reuse terms are published. */
+export const TERMS_PATH = "/policies/author-guidelines#section-14";
+export const TERMS_TITLE = "Copyright and open access policy";
+export const REUSE_TERMS = "Free to read, download and share for non-commercial purposes, provided the original work is appropriately cited and the journal is acknowledged as the source of publication.";
+
 export const DEFAULT_CONFIG: JournalConfig = {
   title: JOURNAL,
   abbrevTitle: JOURNAL_ABBR,
@@ -67,7 +74,7 @@ export const DEFAULT_CONFIG: JournalConfig = {
   siteUrl: "",
   doiPrefix: "",
   doiPattern: "{prefix}/ksp.{year}.{volume}.{issue}.{seq}",
-  licence: "CC BY-NC 4.0",
+  licence: NO_LICENCE,
   copyrightHolder: "The Authors",
   feesStatement: "The journal does not charge authors any submission, processing or publication fees.",
   crossrefDepositorName: "",
@@ -95,9 +102,9 @@ export const CONFIG_FIELDS: { name: keyof JournalConfig; label: string; hint?: s
   { group: "Website", name: "googleVerification", label: "Google Search Console code", hint: "Only the code from the google-site-verification tag.", half: true },
   { group: "Website", name: "bingVerification", label: "Bing Webmaster code", hint: "Only the code from the msvalidate.01 tag.", half: true },
   { group: "Website", name: "expressionsUrl", label: "KIMSHEALTH Expressions link", hint: "Web address for KIMSHEALTH Expressions, shown under \"Other publications\" at the bottom of every page. Leave blank to use https://expressions.kimstvm.tech." },
-  { group: "Licence and fees", name: "licence", label: "Licence for articles", type: "select", hint: "Creative Commons licence that readers may reuse articles under. DOAJ prefers CC BY." },
+  { group: "Licence and fees", name: "licence", label: "Licence for articles", type: "select", hint: "Choose a Creative Commons licence only after the journal has formally adopted it, and update section 14 of the author guidelines to match. DOAJ requires one." },
   { group: "Licence and fees", name: "copyrightHolder", label: "Copyright holder", hint: "Usually \"The Authors\" for open access journals.", half: true },
-  { group: "Licence and fees", name: "feesStatement", label: "Author fees statement", type: "textarea", hint: "Shown on the Open Access page. Change it if the journal charges any fee." },
+  { group: "Licence and fees", name: "feesStatement", label: "Author fees statement", type: "textarea", hint: "Shown in the Call for papers box on the home page. Change it if the journal charges any fee." },
   { group: "DOIs (Crossref)", name: "doiPrefix", label: "DOI prefix", hint: "Given by Crossref when the publisher joins, e.g. 10.12345.", half: true },
   { group: "DOIs (Crossref)", name: "doiPattern", label: "DOI pattern for new articles", hint: "{prefix} {year} {volume} {issue} {seq} {page}", half: true },
   { group: "DOIs (Crossref)", name: "crossrefDepositorName", label: "Crossref depositor name", hint: "Person or office named in deposit files.", half: true },
@@ -125,7 +132,7 @@ export const getJournalConfig = cache(async (): Promise<JournalConfig> => {
     const v = saved[k];
     if (typeof v === "string") out[k] = v.trim();
   }
-  if (!LICENCES[out.licence]) out.licence = DEFAULT_CONFIG.licence;
+  if (out.licence !== NO_LICENCE && !LICENCES[out.licence]) out.licence = DEFAULT_CONFIG.licence;
   out.siteUrl = out.siteUrl.replace(/\/+$/, "");
   return out;
 });
@@ -135,8 +142,9 @@ export function baseUrl(cfg: JournalConfig) {
   return cfg.siteUrl || SITE_URL;
 }
 
+/** The adopted Creative Commons licence, or null while there is none. */
 export function licenceOf(cfg: JournalConfig) {
-  return LICENCES[cfg.licence] || LICENCES[DEFAULT_CONFIG.licence];
+  return LICENCES[cfg.licence] ?? null;
 }
 
 export function issns(cfg: JournalConfig) {
@@ -181,7 +189,7 @@ export function fillPolicy(text: string, cfg: JournalConfig) {
   const issn = [cfg.issnPrint && `${cfg.issnPrint} (print)`, cfg.issnOnline && `${cfg.issnOnline} (online)`].filter(Boolean).join(", ") || "to be assigned";
   const map: Record<string, string> = {
     journal: cfg.title, abbrev: cfg.abbrevTitle, publisher: cfg.publisher, address: cfg.publisherAddress,
-    email: cfg.contactEmail, phone: cfg.contactPhone, licence: lic.label, licenceShort: lic.short, licenceUrl: lic.url,
+    email: cfg.contactEmail, phone: cfg.contactPhone, licence: lic?.label ?? TERMS_TITLE, licenceShort: lic?.short ?? TERMS_TITLE, licenceUrl: lic?.url ?? TERMS_PATH,
     copyright: cfg.copyrightHolder, fees: cfg.feesStatement, issn, frequency: cfg.frequency, editor: cfg.editorInChief || "the Editor-in-Chief",
   };
   return text.replace(/\{\{(\w+)\}\}/g, (m, k: string) => (k in map ? map[k] : m));
