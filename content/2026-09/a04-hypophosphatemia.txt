@@ -8,6 +8,7 @@ aff b: Thrombosis and Hemostasis Unit, Benign Hematology, KIMSHEALTH, Trivandrum
 corr: Saifudeen A, Thrombosis and Hemostasis Unit, Benign Hematology, KIMSHEALTH, Trivandrum, Kerala, India.
 email: saifudeenk@gmail.com
 keywords: hypophosphatemia; iron sucrose; adverse effects; fibroblast growth factor 23 (FGF23); iron deficiency anemia; intravenous iron
+image: a04-card.jpg
 --- abstract
 Intravenous iron sucrose is often perceived as a safer alternative to ferric carboxymaltose but can induce severe symptomatic hypophosphatemia. We report the case of a 44-year-old woman with iron deficiency anemia whose fatigue and dyspnea worsened despite a successful hemoglobin response following iron sucrose infusion. This led to testing her phosphate levels, and she was found to have profound hypophosphatemia (1.4 mg/dL) alongside an inappropriately non-suppressed fibroblast growth factor 23 (FGF23) level. She was successfully treated with phosphate repletion and cholecalciferol. This case challenges the perception of iron sucrose as uniquely safe and underscores the need for clinicians to monitor phosphate levels, particularly after multi-dose regimens, and to consider hypophosphatemia in patients with persistent or worsening symptoms following otherwise successful intravenous (IV) iron therapy.
 --- body
