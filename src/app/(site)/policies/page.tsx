@@ -19,7 +19,7 @@ export default async function PoliciesPage() {
         <div className="policy-list">
           <Link className="policy-card" href="/editorial-board"><h2>Editorial Board</h2><p>The editors responsible for the journal.</p></Link>
           {policies.map((p) => (
-            <Link key={p.slug} className="policy-card" href={`/policies/${p.slug}`}><h2>{p.title}</h2><p>{p.summary}</p></Link>
+            <Link key={p.slug} className="policy-card" href={`/policies/${p.slug}`}><h2>{p.title}</h2>{p.summary ? <p>{p.summary}</p> : null}</Link>
           ))}
           <Link className="policy-card" href="/contact"><h2>Contact</h2><p>How to reach the editorial office.</p></Link>
         </div>
