@@ -24,7 +24,7 @@ export default async function PolicyPage({ params }: PageProps<"/policies/[slug]
         <div className="container">
           <div className="crumbs"><Link href="/">Home</Link><span aria-hidden>|</span><Link href="/policies">Policies</Link><span aria-hidden>|</span><span>{p.title}</span></div>
           <h1 data-speak>{p.title}</h1>
-          <p data-speak>{p.summary}</p>
+          {p.summary ? <p data-speak>{p.summary}</p> : null}
           <ReadAloud label="Listen to this page" what="page" />
         </div>
       </div>

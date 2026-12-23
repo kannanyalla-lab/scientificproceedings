@@ -1,21 +1,12 @@
 import Link from "next/link";
-import { fillPolicy, getJournalConfig, getPolicies, licenceOf } from "@/lib/journal-config";
-import { renderPolicy } from "@/lib/policies";
+import { getJournalConfig, getPolicies, licenceOf } from "@/lib/journal-config";
 
 /** Side panel on the about and policy pages: key journal facts and the list of policies. */
 export default async function JournalFacts({ current }: { current?: string }) {
   const [cfg, policies] = await Promise.all([getJournalConfig(), getPolicies()]);
   const lic = licenceOf(cfg);
-  // The publisher page also names the people who produce the journal.
-  const team = current === "publisher" ? policies.find((p) => p.slug === "publishing-operations") : undefined;
   return (
     <aside className="facts-side">
-      {team ? (
-        <div className="side-box team-box">
-          <h3>{team.title}</h3>
-          <div dangerouslySetInnerHTML={{ __html: renderPolicy(fillPolicy(team.body, cfg)) }} />
-        </div>
-      ) : null}
       <div className="side-box">
         <h3>Journal information</h3>
         <dl className="journal-facts">
@@ -32,7 +23,7 @@ export default async function JournalFacts({ current }: { current?: string }) {
       <div className="side-box policy-side side-sticky">
         <h3>Journal policies</h3>
         <Link href="/editorial-board" aria-current={current === "editorial-board" ? "page" : undefined}>Editorial Board</Link>
-        {policies.map((p) => (
+        {policies.filter((p) => p.slug !== "archiving").map((p) => (
           <Link key={p.slug} href={`/policies/${p.slug}`} aria-current={current === p.slug ? "page" : undefined}>{p.title}</Link>
         ))}
         <Link href="/contact" aria-current={current === "contact" ? "page" : undefined}>Contact</Link>

@@ -280,10 +280,6 @@ sup { font-size: .68em; color: var(--muted); margin-left: 1px; }
 .prose h2 { margin-top: 1.6em; }
 .prose ul { padding-left: 1.3em; }
 .prose h4 { font-family: var(--sans); font-size: .95rem; margin: 1.2em 0 .35em; }
-.team-box ul { list-style: none; margin: 0; padding: 0; }
-.team-box li { margin-bottom: 8px; }
-.team-box h2 { font-family: var(--sans); font-size: .9rem; margin: 14px 0 4px; }
-.team-box p { margin: 0; }
 .prose li { margin-bottom: .4em; }
 
 /* ---------- Footer ---------- */
@@ -293,7 +289,6 @@ sup { font-size: .68em; color: var(--muted); margin-left: 1px; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.25fr 1.2fr .9fr; gap: 30px; }
 .footer-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); margin-top: 32px; padding-top: 18px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .8rem; }
-.site-footer h4.footer-sub { margin-top: 22px; }
 .site-footer a.footer-inline { text-decoration: underline; }
 @media (max-width: 1000px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
 @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }

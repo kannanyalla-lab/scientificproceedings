@@ -35,8 +35,6 @@ export default async function ContactPage() {
           </p>
           <h2>Submitting a manuscript</h2>
           <p>Please use the <Link href="/submit">manuscript submission form</Link> and read the <Link href="/policies/author-guidelines">author guidelines</Link> first.</p>
-          <h2>Concerns about published work</h2>
-          <p>Possible errors, ethical concerns or misconduct can be raised in confidence by email. They are handled as described in the <Link href="/policies/publication-ethics">publication ethics policy</Link>.</p>
         </div>
         <JournalFacts current="contact" />
       </div></div>

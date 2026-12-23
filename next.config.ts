@@ -8,10 +8,11 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "**" }],
   },
-  // Pages replaced by sections of the author guidelines (December 2026).
+  // Pages merged into other pages at the editor's request (December 2026).
   async redirects() {
     return [
       { source: "/policies/peer-review", destination: "/policies/author-guidelines#section-3", permanent: false },
+      { source: "/policies/publishing-operations", destination: "/policies/publisher", permanent: false },
       { source: "/policies/open-access", destination: "/policies/author-guidelines#section-14", permanent: false },
     ];
   },

@@ -9,7 +9,7 @@ import { AUTHOR_GUIDELINES } from "./author-guidelines";
 export type PolicyDef = {
   slug: string;
   title: string;
-  /** One line shown in lists. */
+  /** One line shown in lists and under the page title. Empty: nothing is shown. */
   summary: string;
   body: string;
   /** What the editors must check before approving. */
@@ -74,20 +74,19 @@ The journal intends to join a recognised digital preservation service, such as C
   },
   {
     slug: "publisher",
-    title: "Publisher",
-    summary: "Who publishes the journal.",
-    checks: ["The publisher's name and address"],
-    body: `KIMSHEALTH Scientific Proceedings is published by Dr. M.I. Sahadulla, Chairman and Managing Director, KIMSHEALTH, Post Box #1, Anayara P.O., Trivandrum 695 029.`,
-  },
-  {
-    slug: "publishing-operations",
-    title: "Publishing operations",
-    summary: "The people who produce the journal.",
-    checks: ["The names and titles (this list is also shown beside the Publisher page)"],
-    body: `- **Jessy Ajith**, General Manager - CMD Office
-- **Dr. Aashik Shamas**, Coordinator - Submissions & Publications
-- **Mohamed Hilal S.**, Manager - Submissions & Publications
-- **Ashok Kumar S.**, Assistant General Manager, Audiovisual & Event Management
+    title: "Publisher and publishing operations",
+    summary: "",
+    checks: ["The publisher's name and address", "The names and titles under Publishing operations"],
+    body: `KIMSHEALTH Scientific Proceedings is published by Dr. M.I. Sahadulla, Chairman and Managing Director, KIMSHEALTH, Post Box #1, Anayara P.O., Trivandrum 695 029.
+
+## Publishing operations
+**Jessy Ajith**, General Manager - CMD Office
+
+**Dr. Aashik Shamas**, Coordinator - Submissions & Publications
+
+**Mohamed Hilal S.**, Manager - Submissions & Publications
+
+**Ashok Kumar S.**, Assistant General Manager, Audiovisual & Event Management
 
 ## Design and layout
 Audio-Visual Department, KIMSHEALTH, Trivandrum`,

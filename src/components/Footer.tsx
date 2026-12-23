@@ -67,26 +67,24 @@ export default async function Footer() {
             <ul>
               <li><Link href="/about">About the journal</Link></li>
               <li><Link href="/editorial-board">Editorial Board</Link></li>
-              <li><Link href="/policies/publisher">Publisher</Link></li>
-              <li><Link href="/policies/publishing-operations">Publishing operations</Link></li>
+              <li><Link href="/policies/publisher">Publisher and publishing operations</Link></li>
               <li><Link href="/contact">Contact the editorial office</Link></li>
               <li><Link href="/accessibility">Accessibility</Link></li>
             </ul>
           </div>
           <div>
-            <h4><Link href={GUIDELINES}>Author guidelines</Link></h4>
+            <h4>Info for authors</h4>
             <ul>
+              <li><Link href={GUIDELINES}>Complete author guidelines</Link></li>
               <li><Link href="/submit">Submit an article</Link></li>
               <li><Link href="/policies/note-on-style">A note on style</Link></li>
+              {AUTHOR_INFO.map(sectionLink)}
             </ul>
-            <h4 className="footer-sub">Info for authors</h4>
-            <ul>{AUTHOR_INFO.map(sectionLink)}</ul>
           </div>
           <div>
             <h4>Journal policies</h4>
             <ul>
               {JOURNAL_POLICIES.map(sectionLink)}
-              <li><Link href="/policies">Editorial policies</Link></li>
               <li>See the full <Link className="footer-inline" href={GUIDELINES}>author guidelines</Link></li>
             </ul>
           </div>
